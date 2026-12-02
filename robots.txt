@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onyxrosario.com.ar/sitemap.xml
