@@ -526,7 +526,11 @@ document.addEventListener('click', function (e) {
   function recibir(d) {
     var f = JSON.stringify(d.items) + d.dolar + JSON.stringify(d.cuotas), primera = !D;
     D = d;
-    if (f !== firma) { firma = f; G = agrupar(d.items); if (primera) ruta(); else if (!app.querySelector('.nos')) pintar(); }
+    if (f === firma) return;
+    firma = f; G = agrupar(d.items);
+    var m = /^#e-(.+)$/.exec(location.hash);
+    // Si el equipo de la ficha abierta ya no está publicado (se vendió o se reservó), la ficha se cierra.
+    if (primera || (m && !buscar(decodeURIComponent(m[1])))) ruta(); else if (!app.querySelector('.nos')) pintar();
   }
   function pedir() {
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 30000);
