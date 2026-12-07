@@ -499,15 +499,19 @@ document.addEventListener('click', function (e) {
 
   // ---------- Enlaces: #usados, #usados-14, #usados-proximos, #e-<equipo>, #garantia, #canje, #nosotros ----------
   // Abrir una ficha o página suma un paso al historial: el botón Atrás del celular la cierra en vez de salir de la web.
-  function ir(h) { history.pushState({ onyx: 1 }, '', '#' + h); ruta(); }
+  // Si el navegador no deja tocar el historial, la ficha se abre igual.
+  function ir(h) { try { history.pushState({ onyx: 1 }, '', '#' + h); } catch (e) {} ruta(h); }
   function atras() {
-    if (history.state && history.state.onyx) { history.back(); return; }
-    history.replaceState(null, '', location.pathname + location.search); ruta();
+    try {
+      if (history.state && history.state.onyx) { history.back(); return; }
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {}
+    ruta('');
   }
-  function ruta() {
+  function ruta(f) {
     if (!D) return;
     visto = location.hash;
-    var h = decodeURIComponent(location.hash.slice(1)), m, x;
+    var h = typeof f === 'string' ? f : decodeURIComponent(location.hash.slice(1)), m, x;
     cerrarHoja();
     if (h === 'nosotros') return verNos();
     if (h === 'canje' || h.indexOf('canje-') === 0) return verCanje(h.slice(6));
