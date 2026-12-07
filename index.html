@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Modo admin: la clave viaja en la dirección, así que esa visita no se mide ni se envía a Google o Meta. -->
-<script>if(/[?&]admin=/.test(location.search)){window['ga-disable-G-BKNB6Y1DB9']=true;window.fbq=function(){};}</script>
+<!-- Modo admin: la clave se saca de la dirección antes de que cargue cualquier medición (queda solo en esta pestaña), y esa visita no se mide ni se envía a Google o Meta. -->
+<script>(function(){var m=/[?&]admin=([^&#]*)/.exec(location.search),k=m&&decodeURIComponent(m[1]);try{if(k){sessionStorage.setItem('onyx:adm',k);history.replaceState(null,'',location.pathname+location.search.replace(/([?&])admin=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash);}else k=sessionStorage.getItem('onyx:adm');}catch(e){}if(k){window.__adm=k;window['ga-disable-G-BKNB6Y1DB9']=true;window.fbq=function(){};}})();</script>
 <!-- Etiqueta de Google (GA4 · flujo «Web minorista ONYX», G-BKNB6Y1DB9) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T87NLFHP"></script>
 <script>
@@ -215,7 +215,10 @@ document.addEventListener('click', function (e) {
   var qs = new URLSearchParams(location.search);
 
   // ---------- Modo admin: página completa de Apps Script ----------
-  if (qs.get('admin')) {
+  // La clave llega en window.__adm: la cabecera ya la sacó de la dirección para que no viaje a Analytics ni a Meta.
+  var adm = window.__adm || qs.get('admin');
+  if (adm) {
+    qs.set('admin', adm);
     fetch(API + '?' + qs.toString() + '&api=pagina&t=' + Date.now()).then(function (r) { return r.text(); }).then(function (h) {
       if (!/<html/i.test(h)) throw new Error('inválida');
       var doc = new DOMParser().parseFromString(h, 'text/html');
@@ -277,8 +280,10 @@ document.addEventListener('click', function (e) {
     return k ? COLORES[k] : '#888';
   }
   function colores(x) { return String(x.colores || '').split(/\s+-\s+|,|\//).map(function (c) { return c.trim(); }).filter(Boolean); }
-  function clave(x) { return x.cat === 'usados' && x.ref ? 'u' + x.ref : String(x.id); }
-  function buscar(k) { return G.filter(function (x) { return clave(x) === k || (x.refs && x.refs.indexOf(k) >= 0); })[0]; }
+  // Clave pública de cada equipo (va en el HTML y en los enlaces). Mientras la lectura traiga el IMEI dentro del id,
+  // se usa la referencia corta; cuando Gestión mande un identificador sin IMEI, se usa ese id tal cual.
+  function clave(x) { return x.cat === 'usados' && x.ref && /^U\d{15}$/.test(String(x.id)) ? 'u' + x.ref : String(x.id); }
+  function buscar(k) { return G.filter(function (x) { return clave(x) === k || (x.refs && x.refs.indexOf(k) >= 0) || (x.ref && 'u' + x.ref === k); })[0]; }
   function titulo(x) {
     if (x.cat === 'usados') return [x.modelo, gb(x.gb), x.color, x.bat + ' de batería'].join(' ');
     return [modeloTxt(x.modelo), x.detalle ? gb(x.detalle) : '', x.cat === 'sellados' ? 'sellado' : ''].filter(Boolean).join(' ');
