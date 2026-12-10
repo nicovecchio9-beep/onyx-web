@@ -159,7 +159,7 @@ document.addEventListener('click', function (e) {
   .sh::after { content:""; display:block; height:22px; }
   .sh .x { position:absolute; top:12px; right:12px; width:44px; height:44px; border-radius:50%; font-size:26px; line-height:1; color:var(--mut); }
   .sh h3 { margin:0; padding-right:36px; font-size:22px; font-weight:800; letter-spacing:-.5px; line-height:1.1; }
-  .sh .k { display:block; margin-bottom:4px; font-size:10px; letter-spacing:2px; font-weight:800; color:var(--ok); }
+  .sh span.k { display:block; margin-bottom:4px; font-size:10px; letter-spacing:2px; font-weight:800; color:var(--ok); }
   .specs { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
   .specs span { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#333; background:#fff; border:1px solid #e6e4de; border-radius:8px; padding:6px 9px; }
   .card { background:#fff; border:1px solid #e6e4de; border-radius:14px; padding:12px 14px; margin-top:10px; font-size:12px; line-height:1.45; }
@@ -316,7 +316,7 @@ document.addEventListener('click', function (e) {
     if (!a || !a.getAttribute('href') || a._msg == null) return;
     var ref = nuevaRef();
     a.href = waLink(a._msg + '\n\nRef. ' + ref);
-    try { document.dispatchEvent(new CustomEvent('onyx:consulta', { detail: { ref: ref, tipo: a.dataset.tipo, equipo: a.dataset.e || '', fecha: new Date().toISOString(), utm: UTM } })); } catch (x) {}
+    try { document.dispatchEvent(new CustomEvent('onyx:consulta', { detail: { ref: ref, tipo: a.dataset.tipo, equipo: a.dataset.interes || a.dataset.e || '', fecha: new Date().toISOString(), utm: UTM } })); } catch (x) {}
   }, true);
   var ev = function (n, p) { try { if (window.gtag) gtag('event', n, p || {}); } catch (e) {} };
   function colorHex(c) {
@@ -581,6 +581,7 @@ document.addEventListener('click', function (e) {
       if (!m || !g) { a.removeAttribute('href'); a.tabIndex = 0; return; }
       $('cErr').hidden = true; a.removeAttribute('tabindex');
       a.dataset.e = 'iPhone ' + m + ' ' + g;
+      a.dataset.interes = (q ? q + ' · ' : '') + 'entrega su iPhone ' + m + ' ' + g;
       wa(a, 'Hola Nico, quisiera cotizar este canje.\n\n📱 Mi equipo: iPhone ' + m + ' ' + g + (bat && bat <= 100 ? ' · batería ' + Number(bat) + '%' : '') +
         '\n🔎 Detalles: ' + (det() === 'si' ? (d || 'sí, tiene detalles') : 'no, está impecable') +
         (q ? '\n🎯 Me interesa: ' + q : '') + '\n\nLo cotizo desde la web.');
