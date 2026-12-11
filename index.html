@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Mediciones solo en el dominio real: las copias de prueba (localhost, archivo) no mandan visitas a Google ni a Meta. -->
+<script>window.__prod = /(^|\.)onyxrosario\.com\.ar$/.test(location.hostname); if (!window.__prod) window.fbq = function () {};</script>
 <!-- Modo admin: la clave se saca de la dirección antes de que cargue cualquier medición (queda solo en esta pestaña), y esa visita no se mide ni se envía a Google o Meta. -->
 <script>(function(){var m=/[?&]admin=([^&#]*)/.exec(location.search),k=m&&decodeURIComponent(m[1]);try{if(k){sessionStorage.setItem('onyx:adm',k);history.replaceState(null,'',location.pathname+location.search.replace(/([?&])admin=[^&#]*&?/,'$1').replace(/[?&]$/,'')+location.hash);}else k=sessionStorage.getItem('onyx:adm');}catch(e){}if(k){window.__adm=k;window['ga-disable-G-BKNB6Y1DB9']=true;window.fbq=function(){};}})();</script>
 <!-- Etiqueta de Google (GA4 · flujo «Web minorista ONYX», G-BKNB6Y1DB9) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T87NLFHP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  if (window.__prod) { var gt = document.createElement('script'); gt.async = true; gt.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T87NLFHP'; document.head.appendChild(gt); }
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,9 +50,9 @@ document.addEventListener('click', function (e) {
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://drive.google.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
-  :root { --ink:#111; --mut:#5f5f5f; --lt:#767676; --line:#ececec; --bg:#fff; --soft:#f5f4f0; --wa:#25D366; --ok:#177a34; --nar:#e8590c; }
+  :root { --ink:#111; --mut:#5f5f5f; --lt:#767676; --line:#ececec; --edge:#e6e4de; --bg:#fff; --soft:#f5f4f0; --wa:#25D366; --ok:#177a34; --nar:#e8590c; }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif; }
@@ -123,9 +125,10 @@ document.addEventListener('click', function (e) {
   .igual.osc { width:100%; text-align:left; margin-top:10px; background:var(--ink); color:#fff; }
   .igual.osc p { color:#c8c8c8; }
   .vacio { padding:30px 0; color:var(--mut); font-size:13px; text-align:center; }
+  .vacio .btn { max-width:320px; margin:16px auto 0; }
   footer { margin-top:28px; font-size:12px; color:var(--mut); line-height:1.6; }
-  footer a { display:inline-block; text-decoration:underline; padding:10px 0; }
-  .fixed { position:fixed; left:0; right:0; bottom:0; padding:10px 20px calc(16px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff 30%); }
+  footer a { display:inline-block; text-decoration:underline; padding:10px 14px 10px 0; }
+  .fixed { position:fixed; left:0; right:0; bottom:0; padding:10px 20px calc(16px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff 30%); z-index:10; }
   .nico { max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 12px 12px 16px; border-radius:14px; background:var(--ink); color:#fff; box-shadow:0 8px 24px rgba(0,0,0,.18); }
   .nico b { display:block; font-size:14px; }
   .nico span { display:block; font-size:12px; color:#c8c8c8; margin-top:2px; }
@@ -134,21 +137,88 @@ document.addEventListener('click', function (e) {
   .sk { padding-top:70px; }
   .sk i { display:block; height:56px; margin:12px 0 25px; border-radius:12px; background:linear-gradient(90deg,#f0f0ee 25%,#f8f8f6 50%,#f0f0ee 75%); background-size:200% 100%; animation:sk 1.2s linear infinite; }
   @keyframes sk { to { background-position:-200% 0 } }
-  /* hojas */
+
+  /* ---------- Inicio ---------- */
+  .hero h1 { margin:30px 0 0; max-width:10ch; font-size:clamp(44px, 12.6vw, 92px); line-height:.9; letter-spacing:-.052em; text-wrap:balance; }
+  .hSub { margin:16px 0 0; max-width:36ch; font-size:16px; line-height:1.45; color:var(--mut); }
+  .btn.hCta { margin-top:22px; }
+  /* Vitrina: la foto del equipo se funde con el blanco de la página y la etiqueta cuelga desde arriba. */
+  .vit { position:relative; height:272px; margin:8px -20px 0; overflow:hidden; }
+  .vit img { position:absolute; top:50%; left:-36%; width:250%; max-width:none; transform:translateY(-50%); mix-blend-mode:multiply; }
+  .tag { position:absolute; z-index:2; top:38px; right:18px; width:156px; padding:24px 14px 12px; background:#fff; border:1.5px solid var(--ink); border-radius:6px 6px 14px 14px; text-align:left; transform:rotate(-6deg); transform-origin:50% -40px; box-shadow:0 16px 30px -14px rgba(0,0,0,.35); }
+  .tag::before { content:""; position:absolute; top:9px; left:50%; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; border:1.5px solid var(--ink); background:var(--bg); }
+  .tag::after { content:""; position:absolute; bottom:calc(100% - 10px); left:50%; width:1.5px; height:60px; margin-left:-.75px; background:var(--ink); }
+  .tag .tgK { display:block; font-size:11px; font-weight:700; color:var(--ok); }
+  .tag .tgM { display:block; margin-top:3px; font-size:15px; font-weight:800; letter-spacing:-.3px; line-height:1.15; }
+  .tag .tgG { display:flex; align-items:center; gap:4px; margin-top:5px; font-size:12px; color:var(--mut); }
+  .tag .tgG .dot { width:10px; height:10px; }
+  .tag .tgG span { margin-right:3px; }
+  .tag .tgP { display:block; margin-top:10px; padding-top:9px; border-top:1px dashed #bbb; font-size:28px; font-weight:900; letter-spacing:-1px; line-height:1; font-variant-numeric:tabular-nums; }
+  .tag .tgP small { font-size:12px; font-weight:700; letter-spacing:0; margin-right:3px; color:var(--lt); }
+  .tag .tgS { display:block; margin-top:4px; font-size:12px; color:var(--mut); font-variant-numeric:tabular-nums; }
+  .tag .tgV { display:block; margin-top:9px; font-size:12px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .vit img.anim { animation:llega .9s ease-out both; }
+  /* Montaje F.R.A.M.E.: video de la vidriera (ida y vuelta en el mismo archivo, sin sonido); si no hay video o se pidió menos movimiento, queda la foto. */
+  .vit video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:65% 50%; }
+  /* Secciones que aparecen suave al bajar. */
+  .rev { opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease; }
+  .rev.in { opacity:1; transform:none; }
+  .tag.anim { animation:cuelga 1.7s .35s cubic-bezier(.25,.8,.35,1) both; }
+  @keyframes llega { from { opacity:0; transform:translate(4%, -50%); } }
+  @keyframes cuelga {
+    0% { transform:translateY(-130%) rotate(-26deg); opacity:0; }
+    30% { transform:translateY(0) rotate(10deg); opacity:1; }
+    52% { transform:rotate(-12deg); }
+    72% { transform:rotate(-3deg); }
+    86% { transform:rotate(-7.5deg); }
+    100% { transform:rotate(-6deg); }
+  }
+  /* Los 4 botones de información: un solo bloque, separados por líneas finas. */
+  .info { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:6px; background:var(--edge); border:1px solid var(--edge); border-radius:18px; overflow:hidden; }
+  .info button { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:108px; padding:14px; background:var(--soft); text-align:left; }
+  .info button:hover { background:#efede7; }
+  .info svg { margin-bottom:auto; }
+  .info b { font-size:15px; font-weight:800; letter-spacing:-.2px; margin-top:12px; }
+  .info span { font-size:12px; color:var(--mut); line-height:1.35; }
+  .equipos { margin-top:48px; scroll-margin-top:16px; }
+  .equipos h2 { margin:0 0 14px; font-size:30px; font-weight:900; letter-spacing:-1.2px; line-height:1; }
+  .big { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tl { display:flex; flex-direction:column; border:1px solid var(--edge); border-radius:20px; overflow:hidden; text-align:left; background:#fff; }
+  .tl .im { position:relative; aspect-ratio:1/1; background:#fff; overflow:hidden; }
+  .tl .im img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .tl .im img.render { mix-blend-mode:multiply; object-position:20% 50%; transform:scale(1.3); transform-origin:28% 50%; }
+  .tl .tt { flex:1; display:flex; flex-direction:column; gap:2px; padding:12px 14px 14px; border-top:1px solid var(--edge); }
+  .tl .tt b { font-size:19px; font-weight:900; letter-spacing:-.5px; }
+  .tl .tt span { font-size:12px; color:var(--mut); line-height:1.35; }
+  .tl .tt strong { margin-top:auto; padding-top:8px; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .small { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .small .ts:last-child:nth-child(odd) { grid-column:1 / -1; }
+  .ts { display:flex; align-items:center; gap:10px; min-height:70px; padding:12px; border:1px solid var(--edge); border-radius:14px; text-align:left; }
+  .ts i { display:flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:10px; background:var(--soft); flex-shrink:0; }
+  .ts b { display:block; font-size:14px; font-weight:700; }
+  .ts span span { display:block; margin-top:2px; font-size:12px; color:var(--mut); font-variant-numeric:tabular-nums; }
+  .tl:hover, .ts:hover { border-color:#c9c6bd; }
+  .cierre { display:grid; gap:10px; margin-top:28px; }
+  .cierre .igual { margin-top:0; }
+
+  /* ---------- Hojas ---------- */
   .ov { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; justify-content:center; z-index:50; }
   .ov.on { display:flex; }
   .sh { position:relative; width:100%; max-width:560px; max-height:90vh; overflow:auto; background:var(--soft); border-radius:24px 24px 0 0; padding:22px 22px env(safe-area-inset-bottom); outline:0; overscroll-behavior:contain; }
   .sh::after { content:""; display:block; height:22px; }
   .sh .x { position:absolute; top:12px; right:12px; width:44px; height:44px; border-radius:50%; font-size:26px; line-height:1; color:var(--mut); }
   .sh h3 { margin:0; padding-right:36px; font-size:22px; font-weight:800; letter-spacing:-.5px; line-height:1.1; }
-  .sh .k { display:block; margin-bottom:4px; font-size:10px; letter-spacing:2px; font-weight:800; color:var(--ok); }
+  .sh span.k { display:block; margin-bottom:4px; font-size:12px; font-weight:700; color:var(--ok); }
+  .sh p { font-size:14px; line-height:1.55; color:#333; margin:10px 0 0; }
   .specs { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-  .specs span { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#333; background:#fff; border:1px solid #e6e4de; border-radius:8px; padding:6px 9px; }
-  .card { background:#fff; border:1px solid #e6e4de; border-radius:14px; padding:12px 14px; margin-top:10px; font-size:12px; line-height:1.45; }
-  .card b.t { display:block; font-size:11px; font-weight:800; margin-bottom:6px; }
-  button.card { display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px; text-align:left; }
-  button.card b { display:block; font-size:13px; }
-  button.card span span { display:block; color:var(--mut); }
+  .specs span { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#333; background:#fff; border:1px solid var(--edge); border-radius:8px; padding:6px 9px; }
+  .card { background:#fff; border:1px solid var(--edge); border-radius:14px; padding:12px 14px; margin-top:10px; font-size:12px; line-height:1.45; }
+  .card b.t { display:block; font-size:12px; font-weight:800; margin-bottom:8px; }
+  button.card, a.card { display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px; text-align:left; }
+  button.card b, a.card b { display:block; font-size:13px; }
+  button.card span span, a.card span span { display:block; color:var(--mut); }
+  .cta:not(:last-child) { margin-bottom:0; }
+  .cta + .card { margin-top:4px; }
   .cols2 { display:flex; gap:10px; margin-top:10px; }
   .cols2 .card { flex:1; margin-top:0; }
   .dark { background:var(--ink); color:#fff; border-color:var(--ink); font-size:13px; }
@@ -161,47 +231,102 @@ document.addEventListener('click', function (e) {
   .cta .btn { margin-top:0; box-shadow:0 6px 18px rgba(0,0,0,.12); }
   .fbox { margin-top:10px; border-radius:14px; background:#fff; overflow:hidden; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; }
   .foto { width:100%; height:100%; object-fit:contain; display:block; }
-  .sinfoto { margin:10px 0 0; font-size:12px; color:var(--mut); }
+  .sh .sinfoto { margin:10px 0 0; font-size:12px; color:var(--mut); }
   .colsel { display:flex; flex-wrap:wrap; gap:6px; }
   .col { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 12px; border:1px solid #ccc; border-radius:10px; font-size:13px; background:#fff; }
   .col.on { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); font-weight:600; }
-  .cuota { display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-top:1px solid #e6e4de; font-size:13px; }
-  .cuota b { font-size:16px; font-weight:800; }
   .tjs { display:flex; gap:8px; margin:12px 0 6px; font-size:11px; font-weight:800; color:var(--mut); }
   .tjs span { border:1px solid #ddd; border-radius:6px; padding:3px 8px; background:#fff; }
+  /* Financiación: se abre solo si la persona la pide; el plan elegido viaja en el mensaje de WhatsApp. */
+  .finB { display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px; text-align:left; }
+  .finB b { display:block; font-size:13px; }
+  .finB span span { display:block; color:var(--mut); }
+  .finB svg { flex-shrink:0; transition:transform .2s; }
+  .finB[aria-expanded="true"] svg { transform:rotate(90deg); }
+  .cuotas { display:flex; flex-direction:column; gap:2px; }
+  .cuota { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:44px; padding:0 10px; border-radius:10px; font-size:13px; font-variant-numeric:tabular-nums; }
+  .cuota b { font-size:16px; font-weight:800; }
+  .cuota + .cuota { box-shadow:0 -1px 0 var(--edge); }
+  .cuota[aria-pressed="true"] { background:var(--ink); color:#fff; box-shadow:none; }
+  .cuota[aria-pressed="true"] + .cuota { box-shadow:none; }
+  .finTot { margin:8px 2px 0 !important; font-size:12px !important; color:var(--mut) !important; }
   .nos h2 { font-size:28px; font-weight:900; letter-spacing:-1px; margin:22px 0 8px; }
   .nos p, .nos li { font-size:14px; line-height:1.55; color:#333; }
   .err { text-align:center; padding:40px 0; color:var(--mut); font-size:14px; }
+  /* Aviso al entrar a una categoría: la garantía es el titular. */
+  .sello { margin:8px 0 0; padding-right:40px; }
+  .sello b { display:block; font-size:clamp(64px, 19vw, 96px); font-weight:900; letter-spacing:-.035em; word-spacing:.04em; line-height:.86; }
+  .sello span { display:block; margin-top:10px; font-size:21px; font-weight:800; letter-spacing:-.4px; line-height:1.15; }
+  .pts { list-style:none; margin:18px 0 0; padding:0; }
+  .pts li { display:flex; gap:12px; align-items:flex-start; padding:13px 0; border-top:1px solid var(--edge); font-size:14px; line-height:1.45; color:#333; }
+  .pts li svg { flex-shrink:0; margin-top:1px; color:var(--ink); }
+  .pts li b { display:block; color:var(--ink); font-size:14px; }
+  .pts li span { display:block; }
+  .unico { display:inline-block; margin-top:16px; padding:7px 11px; border:1.5px solid var(--nar); border-radius:8px; color:#ff9a57; font-size:13px; font-weight:700; transform:rotate(-2deg); }
+  .sh.osc { background:var(--ink); color:#fff; }
+  .sh.osc .x { color:#aaa; }
+  .sh.osc p, .sh.osc .pts li { color:#d6d6d6; }
+  .sh.osc .pts li { border-color:#2d2d2d; }
+  .sh.osc .pts li svg, .sh.osc .pts li b { color:#fff; }
+  .sh.osc .btn.k { background:#fff; color:var(--ink); }
+  .sh.osc .lnk { color:#fff; }
+  .sh .dire { margin:12px 0 0; font-size:34px; font-weight:900; letter-spacing:-1.2px; line-height:1; }
+  .horas { display:grid; grid-template-columns:auto 1fr; gap:6px 18px; margin-top:16px; font-size:14px; font-variant-numeric:tabular-nums; }
+  .horas dt { color:var(--mut); } .horas dd { margin:0; font-weight:700; }
+  .dolar { margin-top:14px; padding:12px 14px; border-radius:12px; background:#fff; border:1px solid var(--edge); font-size:13px; line-height:1.45; color:#333; }
+
   @media (min-width:900px) {
     .wrap { max-width:680px; padding:0 32px 150px; }
+    .wrap.ancho { max-width:1080px; }
     h1 { font-size:56px; }
     .ov { align-items:center; }
     .sh { border-radius:24px; max-height:86vh; }
+    .hero { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); align-items:center; gap:0 24px; }
+    .hero h1 { margin-top:56px; }
+    .vit { height:400px; margin:24px -32px 0 0; }
+    .vit img { left:-40%; width:262%; }
+    .btn.hCta { display:inline-flex; width:auto; padding:0 26px; }
+    .tag { top:58px; right:40px; width:184px; padding:28px 16px 14px; }
+    .tag .tgM { font-size:17px; }
+    .tag .tgP { font-size:34px; }
+    .info { grid-template-columns:repeat(4, 1fr); margin-top:28px; }
+    .info button { min-height:120px; padding:18px; }
+    .equipos { margin-top:64px; }
+    .equipos h2 { font-size:40px; }
+    .big { gap:14px; }
+    .tl .im { aspect-ratio:16/10; }
+    .tl .im img.render { transform:none; object-fit:contain; object-position:50% 50%; }
+    .tl .tt { padding:16px 20px 18px; }
+    .tl .tt b { font-size:24px; }
+    .small { grid-template-columns:repeat(5, 1fr); gap:14px; margin-top:14px; }
+    .small .ts:last-child:nth-child(odd) { grid-column:auto; }
+    .cierre { grid-template-columns:1fr 1fr; gap:14px; }
+    .cierre .igual.osc { margin-top:0; }
   }
-  @media (prefers-reduced-motion:reduce) { .live i, .sk i { animation:none; } }
+  @media (prefers-reduced-motion:reduce) { .rev { opacity:1; transform:none; transition:none; } .live i, .sk i, .vit img.anim, .tag.anim { animation:none; } .finB svg { transition:none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="wrap">
   <header>
-    <a href="./" class="marca"><img src="logo.jpg" width="48" height="48" alt="ONYX iPhone Rosario"><div><b>ONYX</b><span>iPhone</span><span>Rosario</span></div></a>
+    <a href="./" class="marca" id="marca"><img src="logo.jpg" width="48" height="48" alt="ONYX iPhone Rosario"><div><b>ONYX</b><span>iPhone</span><span>Rosario</span></div></a>
     <span class="live" id="live" role="status"><i></i>Precios al día</span>
   </header>
   <main>
-    <h1 id="h1">Lista de precios</h1>
-    <p class="sub" id="sub">iPhone nuevos y usados premium, MacBook, iPad, Apple Watch y AirPods en Rosario.</p>
+    <h1 id="h1" hidden>Lista de precios</h1>
+    <p class="sub" id="sub" hidden>iPhone nuevos y usados premium, MacBook, iPad, Apple Watch y AirPods en Rosario.</p>
     <div id="app"><div class="sk" aria-label="Cargando el stock"><i></i><i></i><i></i><i></i><i></i></div></div>
     <noscript><p class="err">Para ver la lista de precios activá JavaScript o escribinos por <a href="https://wa.me/5493416832874" style="text-decoration:underline">WhatsApp</a>.</p></noscript>
   </main>
   <footer id="foot" hidden>
     <span>ONYX · Av. Carballo 186, Puerto Norte, Rosario<br>Lunes a viernes de 9 a 19 · Sábados de 9 a 14</span><br>
-    <a href="#nosotros" id="nosLink">Quiénes somos</a>
+    <a href="./" id="iniLink">Inicio</a><a href="#nosotros" id="nosLink">Quiénes somos</a><a href="#pagos" id="pagLink">Medios de pago</a>
   </footer>
 </div>
 
 <div class="fixed" id="fix" hidden>
   <a class="nico" id="waNico" target="_blank" rel="noopener" data-o="no_encontre">
-    <span><b>¿No encontraste lo que buscás?</b><span>Hablá con Nico, te lo consigue.</span></span>
+    <span><b id="nicoT">¿No encontraste lo que buscás?</b><span id="nicoS">Hablá con Nico, te lo consigue.</span></span>
     <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06301a" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg></i>
   </a>
 </div>
@@ -213,6 +338,9 @@ document.addEventListener('click', function (e) {
   var API = 'https://script.google.com/macros/s/AKfycbzLbCzyHHSR6wIEAGpDNRX6TwDiBs9YXFqJlwxoyMUe-HijnMV-677IX8ZbM7CS5ho/exec';
   var WA = '5493416832874', REDONDEO = 1000, CACHE = 'onyx:datos', CACHE_MIN = 10;
   var qs = new URLSearchParams(location.search);
+  // Video de la portada (F.R.A.M.E.): cuando esté el MP4, se completa acá y reemplaza a la foto de la vidriera.
+  // El MP4 se sube ya armado en ping-pong (ida + vuelta en el mismo archivo), así el loop no tiene corte en ningún navegador.
+  var HERO_VIDEO = { mp4: '', poster: '' };
 
   // ---------- Modo admin: página completa de Apps Script ----------
   // La clave llega en window.__adm: la cabecera ya la sacó de la dirección para que no viaje a Analytics ni a Meta.
@@ -248,7 +376,17 @@ document.addEventListener('click', function (e) {
     usados: ['Equipos usados premium', 'Garantía de por vida certificada', 'Cargador, cable, funda y templado de regalo 🎁'],
     macbook: ['Equipos nuevos', '1 año de garantía Apple oficial'], watch: ['Equipos nuevos', '1 año de garantía Apple oficial'],
     airpods: ['Equipos nuevos', '1 año de garantía Apple oficial'], ipad: ['Equipos nuevos', '1 año de garantía Apple oficial'],
-    consolas: ['Equipos nuevos', '90 días de garantía'] };
+    consolas: ['Equipos nuevos', '6 meses de garantía'] };
+  // Aviso que aparece la primera vez que alguien entra a cada categoría (una vez por visita).
+  // sello: el titular grande · de: la línea debajo · regalo: qué se lleva de regalo (vacío = no se muestra).
+  var AVISOS = {
+    sellados: { sello: '1 año', de: 'de garantía oficial Apple en todos los sellados', p: 'Equipos nuevos, en caja cerrada.', regalo: 'Cargador, funda y templado de regalo.', btn: 'Ver iPhone sellados' },
+    usados: { osc: 1, sello: 'De por vida', de: 'garantía certificada en todos los usados premium', unico: 'Somos el único sitio en Argentina que la ofrece', p: 'Te llevás un certificado a tu nombre con modelo, memoria, color, batería e IMEI.', regalo: 'Cargador, cable, funda y templado de regalo.', btn: 'Ver usados premium', mas: 'Qué cubre la garantía' },
+    macbook: { sello: '1 año', de: 'de garantía oficial Apple en todas las MacBook', p: 'Equipos nuevos, en caja cerrada.', regalo: '', btn: 'Ver MacBook' },
+    ipad: { sello: '1 año', de: 'de garantía oficial Apple en todos los iPad', p: 'Equipos nuevos, en caja cerrada.', regalo: '', btn: 'Ver iPad' },
+    watch: { sello: '1 año', de: 'de garantía oficial Apple en todos los Apple Watch', p: 'Equipos nuevos, en caja cerrada.', regalo: '', btn: 'Ver Apple Watch' },
+    airpods: { sello: '1 año', de: 'de garantía oficial Apple en todos los AirPods', p: 'Equipos nuevos, en caja cerrada.', regalo: '', btn: 'Ver AirPods' },
+    consolas: { sello: '6 meses', de: 'de garantía en todas las consolas', p: 'Equipos nuevos, en caja cerrada.', regalo: '', btn: 'Ver consolas' } };
   var COLORES = { 'space black': '#2b2b2d', 'jet black': '#0b0b0c', 'black titanium': '#3b3b3d', 'black': '#1d1d1f', 'midnight': '#232a35', 'graphite': '#4b4a47', 'grafito': '#4b4a47',
     'space gray': '#5c5c60', 'space grey': '#5c5c60', 'white titanium': '#e8e6e1', 'cloud white': '#f4f4f2', 'starlight': '#f0e6d8', 'white': '#f5f5f0', 'silver': '#d9dadc',
     'natural titanium': '#bab4a9', 'natural': '#bab4a9', 'desert titanium': '#bfa48f', 'desert': '#bfa48f', 'gold': '#e9d3b0', 'light gold': '#e9dcc0',
@@ -259,9 +397,48 @@ document.addEventListener('click', function (e) {
     'negro': '#1d1d1f', 'blanco': '#f5f5f0', 'plata': '#d9dadc', 'dorado': '#e9d3b0', 'azul': '#4b7fb8', 'rosa': '#f2c6d0', 'rojo': '#c3172d', 'verde': '#a9c8a8', 'amarillo': '#f6dc6e', 'violeta': '#b9a6d3', 'naranja': '#e8742b' };
   var NOMBRE_COLOR = { 'lavander': 'Lavender' };
   var ICO_WA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>';
+  var ico = function (d, s) { return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var I = {
+    tienda: '<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.1 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1 2.5 2.6 2.5S20 10.9 20 9.5M10 20v-5h4v5"/>',
+    escudo: '<path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/>',
+    tarjeta: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    mac: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19"/>',
+    ipad: '<rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M11 18h2"/>',
+    watch: '<rect x="6.5" y="6.5" width="11" height="11" rx="3"/><path d="M9 6.5 9.6 3h4.8l.6 3.5M9 17.5l.6 3.5h4.8l.6-3.5"/>',
+    consola: '<path d="M7 8h10a4 4 0 0 1 3.9 4.9l-.9 4a2.4 2.4 0 0 1-4.2 1L14 16h-4l-1.8 1.9a2.4 2.4 0 0 1-4.2-1l-.9-4A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17 13h.01"/>',
+    airpods: '<path d="M7.5 4a3.5 3.5 0 0 0-3.5 3.5c0 1.7 1.2 3.1 2.8 3.4V19a1.5 1.5 0 0 0 3 0V7.5A3.5 3.5 0 0 0 7.5 4zM16.5 4A3.5 3.5 0 0 1 20 7.5c0 1.7-1.2 3.1-2.8 3.4V19a1.5 1.5 0 0 1-3 0V7.5A3.5 3.5 0 0 1 16.5 4z"/>',
+    regalo: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-3.5-4-4.6-3.3C6 5.6 7.5 8 12 8zm0 0c1.5-3 3.5-4 4.6-3.3C18 5.6 16.5 8 12 8z"/>',
+    caja: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
+    cert: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+    ok: '<path d="m5 12.5 4.2 4.2L19 7"/>',
+    efectivo: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+    transf: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+    cripto: '<circle cx="12" cy="12" r="8.5"/><path d="M10 7.5v9M10 8h3.3a2 2 0 0 1 0 4H10h3.8a2.1 2.1 0 0 1 0 4.2H10M11.5 6v2M11.5 16v2"/>',
+    canje: '<path d="M7 4 3.5 7.5 7 11M3.5 7.5H15a5.5 5.5 0 0 1 0 11h-1"/>',
+    reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    igual: '<path d="M5 9h14M5 15h14"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>' };
 
   var D = null, G = [], firma = '', pintado = '', cat = 'sellados', linea = '', porPrecio = false, visto = null, foco = null, ultima = 0, yLista = 0;
+  var vista = '', animado = false, cierre = null;
   var $ = function (id) { return document.getElementById(id); };
+  // ---------- Referencia por consulta ----------
+  // Cada toque en consultar, canje o igualar suma «Ref. ONYX-XXXXX» al mensaje y avisa con el evento onyx:consulta.
+  // Solo se guardan los utm_* de la visita (sin identificadores de Meta ni ubicación).
+  var ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', UTM = {};
+  try {
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (qs.get(k)) UTM[k] = qs.get(k).slice(0, 80); });
+    if (Object.keys(UTM).length) sessionStorage.setItem('onyx:utm', JSON.stringify(UTM)); else UTM = JSON.parse(sessionStorage.getItem('onyx:utm')) || {};
+  } catch (e) {}
+  var nuevaRef = function () { var r = 'ONYX-'; for (var i = 0; i < 5; i++) r += ABC.charAt(Math.floor(Math.random() * ABC.length)); return r; };
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-tipo]');
+    if (!a || !a.getAttribute('href')) return;
+    var u = new URL(a.href), t = (u.searchParams.get('text') || '').replace(/\n\nRef\. ONYX-\w{5}$/, ''), ref = nuevaRef();
+    a.href = waLink(t + '\n\nRef. ' + ref);
+    try { document.dispatchEvent(new CustomEvent('onyx:consulta', { detail: { ref: ref, tipo: a.dataset.tipo, equipo: a.dataset.e || '', fecha: new Date().toISOString(), utm: UTM } })); } catch (x) {}
+  }, true);
   var app = $('app'), ov = $('ov'), sh = $('sh');
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var fmt = function (n) { return Number(n).toLocaleString('es-AR'); };
@@ -273,6 +450,7 @@ document.addEventListener('click', function (e) {
   // «iPhone 16 PRO MAX» → «iPhone 16 Pro Max» (solo cambia cómo se muestra)
   var modeloTxt = function (m) { return String(m).replace(/\b[A-ZÁÉÍÓÚÑ]{3,}\b/g, function (w) { return /^(GPS|LTE|USB|SSD|RAM)$/.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase(); }); };
   var ev = function (n, p) { try { if (window.gtag) gtag('event', n, p || {}); } catch (e) {} };
+  var nombreCat = function (c) { var x = CATS.filter(function (k) { return k.id === c; })[0]; return x ? x.nombre : c; };
   function colorHex(c) {
     var s = String(c).toLowerCase().replace(/\s+/g, ' ').trim();
     if (COLORES[s]) return COLORES[s];
@@ -289,14 +467,16 @@ document.addEventListener('click', function (e) {
     return [modeloTxt(x.modelo), x.detalle ? gb(x.detalle) : '', x.cat === 'sellados' ? 'sellado' : ''].filter(Boolean).join(' ');
   }
   function corto(x) { return titulo(x).replace(/ de batería$/, ''); }
-  function mensaje(x, color) {
+  function mensaje(x, color, plan) {
     var col = color ? ' Color: ' + color + '.' : (x.cat !== 'usados' && x.colores ? ' Colores: ' + colores(x).map(colorTxt).join(', ') + '.' : '');
-    if (x.estado === 'Ingresando') return 'Hola Nico, ¿cómo estás? Quisiera reservar el ' + titulo(x) + ' que está por ingresar' + (x.usd ? ' (US$ ' + fmt(x.usd) + ').' : '.') + ' Lo vi en la web.';
+    var tj = plan ? ' Lo pagaría con tarjeta en ' + plan + ' cuotas de $ ' + fmt(cuotaDe(x, plan)) + '.' : '';
+    if (x.estado === 'Ingresando') return 'Hola Nico, ¿cómo estás? Quisiera reservar el ' + titulo(x) + ' que está por ingresar' + (x.usd ? ' (US$ ' + fmt(x.usd) + ').' : '.') + tj + ' Lo vi en la web.';
     if (!x.usd) return 'Hola Nico, ¿cómo estás? Quisiera consultar el precio del ' + titulo(x) + '.' + col + ' Lo vi en la web.';
-    return 'Hola Nico, ¿cómo estás? Quisiera comprar el ' + titulo(x) + ' (US$ ' + fmt(x.usd) + ').' + col + ' Lo vi en la web.';
+    return 'Hola Nico, ¿cómo estás? Quisiera comprar el ' + titulo(x) + ' (US$ ' + fmt(x.usd) + ').' + col + tj + ' Lo vi en la web.';
   }
   function planes() { return Object.keys(D.cuotas || {}).map(Number).filter(function (n) { return n > 0; }).sort(function (a, b) { return a - b; }); }
   function hayCuotas() { return D.dolar && planes().length > 0; }
+  function cuotaDe(x, n) { return Math.ceil(pesos(x.usd) * (1 + Number(D.cuotas[n]) / 100) / n / 100) * 100; }
   // Usados idénticos (modelo, GB, color, batería, grado, precio y estado) se muestran una vez con la cantidad.
   function agrupar(items) {
     var m = {}, out = [];
@@ -335,18 +515,105 @@ document.addEventListener('click', function (e) {
     items.forEach(function (x) { var k = key(x); if (k !== last) { out += sec(label(k)); last = k; } out += fila(x); });
     return out;
   }
-  function pagina(on) { $('h1').hidden = on; $('sub').hidden = on; $('fix').hidden = on; }
+  // modo: 'inicio' | 'lista' | 'pagina'. El título «Lista de precios» solo se ve en la lista; la barra de Nico, en inicio y lista.
+  function pagina(modo) {
+    vista = modo;
+    $('h1').hidden = $('sub').hidden = modo !== 'lista';
+    $('fix').hidden = modo === 'pagina';
+    $('wrap').classList.toggle('ancho', modo === 'inicio');
+    var ini = modo === 'inicio';
+    $('nicoT').textContent = ini ? '¿Querés que te asesoremos?' : '¿No encontraste lo que buscás?';
+    $('nicoS').textContent = ini ? 'Hablá con Nico por WhatsApp.' : 'Hablá con Nico, te lo consigue.';
+    $('waNico').dataset.o = ini ? 'inicio' : 'no_encontre';
+    $('waNico').href = waLink(ini ? 'Hola Nico, ¿cómo estás? Quiero que me asesores para comprar un iPhone.' : 'Hola Nico, ¿cómo estás? No encontré lo que busco en la web, ¿me lo conseguís?');
+  }
+
+  // ---------- Inicio ----------
+  // El equipo de la vidriera es el sellado más nuevo con foto y precio publicado: cambia solo cuando cambia el stock.
+  function destacado() {
+    return G.filter(function (x) { return x.cat === 'sellados' && x.usd && x.foto && !x.encargue; })
+      .sort(function (a, b) { return b.orden - a.orden || a.usd - b.usd; })[0];
+  }
+  function resumen(c) {
+    var it = delCat(c), con = it.filter(function (x) { return x.usd; });
+    var n = c === 'usados' ? it.reduce(function (s, x) { return s + (x.cant || 1); }, 0) : it.length;
+    return { n: n, desde: con.length ? Math.min.apply(null, con.map(function (x) { return x.usd; })) : 0, items: it };
+  }
+  function estadoCat(r, uno, varios) {
+    if (!D) return 'Cargando stock…';
+    if (!r.n) return 'Por encargue';
+    return r.desde ? 'Desde US$ ' + fmt(r.desde) : r.n + ' ' + (r.n === 1 ? uno : varios);
+  }
+  function pintarInicio() {
+    var x = D ? destacado() : null, cols = x ? colores(x) : [];
+    var info = [['nosotros', I.tienda, 'Quiénes somos', 'Tienda Apple en Puerto Norte'], ['elegirnos', I.escudo, 'Por qué elegirnos', 'Garantía de por vida en usados'],
+      ['pagos', I.tarjeta, 'Medios de pago', 'Efectivo, transferencia y cuotas'], ['ubicacion', I.pin, 'Dónde encontrarnos', 'Av. Carballo 186, Rosario']];
+    var h = '<div class="inicio"><section class="hero" aria-labelledby="hT"><div class="hTx">' +
+      '<h1 id="hT">Encontraste dónde comprar tu iPhone.</h1>' +
+      '<p class="hSub">Sellados y usados premium con precios al día, garantía y atención directa en Rosario.</p>' +
+      '<button class="btn k hCta" id="hCta">Ver equipos y precios</button></div>' +
+      '<div class="vit">';
+    var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (HERO_VIDEO.mp4 && !quieto) h += '<video id="hVid" muted playsinline autoplay loop preload="metadata" poster="' + esc(HERO_VIDEO.poster) + '" aria-hidden="true"><source src="' + esc(HERO_VIDEO.mp4) + '" type="video/mp4"></video>';
+    else if (HERO_VIDEO.poster) h += '<img src="' + esc(HERO_VIDEO.poster) + '" alt="" style="mix-blend-mode:normal">';
+    else if (x) {
+      h += '<img src="' + esc(x.foto.replace('sz=w1200', 'sz=w1600')) + '" alt="' + esc(modeloTxt(x.modelo)) + ' en ' + cols.length + ' colores" class="' + (animado ? '' : 'anim') + '" onerror="this.remove()">' +
+        '<button class="tag' + (animado ? '' : ' anim') + '" id="hTag" data-k="' + esc(clave(x)) + '" aria-label="Ver ' + esc(corto(x)) + ', US$ ' + fmt(x.usd) + '">' +
+          '<span class="tgK">Sellado</span><b class="tgM">' + esc(modeloTxt(x.modelo)) + '</b>' +
+          '<span class="tgG"><span>' + esc(gb(x.detalle)) + '</span>' + cols.map(function (c) { return '<i class="dot" style="background:' + colorHex(c) + '" title="' + esc(colorTxt(c)) + '"></i>'; }).join('') + '</span>' +
+          '<b class="tgP"><small>US$</small>' + fmt(x.usd) + '</b>' + (D.dolar ? '<span class="tgS">$ ' + fmt(pesos(x.usd)) + '</span>' : '') +
+          '<span class="tgV">Ver equipo</span></button>';
+      animado = true;
+    }
+    if (x && (HERO_VIDEO.mp4 || HERO_VIDEO.poster)) h += '<button class="tag" id="hTag" data-k="' + esc(clave(x)) + '" aria-label="Ver ' + esc(corto(x)) + ', US$ ' + fmt(x.usd) + '"><span class="tgK">Sellado</span><b class="tgM">' + esc(modeloTxt(x.modelo)) + '</b><b class="tgP"><small>US$</small>' + fmt(x.usd) + '</b>' + (D.dolar ? '<span class="tgS">$ ' + fmt(pesos(x.usd)) + '</span>' : '') + '<span class="tgV">Ver equipo</span></button>';
+    h += '</div></section>' +
+      '<nav class="info" aria-label="Conocé ONYX">' + info.map(function (i) { return '<button data-i="' + i[0] + '">' + ico(i[1], 24) + '<b>' + i[2] + '</b><span>' + i[3] + '</span></button>'; }).join('') + '</nav>';
+    // Accesos: los dos grandes son el corazón del negocio; el resto, más chicos.
+    var rs = resumen('sellados'), ru = resumen('usados');
+    var fs = rs.items.filter(function (i) { return i.foto && (!x || i.foto !== x.foto); })[0] || x;
+    var fu = ru.items.slice().sort(function (a, b) { return b.orden - a.orden; }).filter(function (i) { return i.foto; })[0];
+    var big = function (c, img, render, nom, lin, r, uno, varios) {
+      return '<button class="tl" data-c="' + c + '"><span class="im">' + (img ? '<img src="' + esc(img.foto.replace('sz=w1200', 'sz=w800')) + '" alt="" loading="lazy"' + (render ? ' class="render"' : '') + ' onerror="this.remove()">' : '') + '</span>' +
+        '<span class="tt"><b>' + nom + '</b><span>' + lin + '</span><strong>' + estadoCat(r, uno, varios) + '</strong></span></button>';
+    };
+    var chico = function (c, icn, nom, uno, varios) {
+      return '<button class="ts" data-c="' + c + '"><i>' + ico(icn, 24) + '</i><span><b>' + nom + '</b><span>' + estadoCat(resumen(c), uno, varios) + '</span></span></button>';
+    };
+    h += '<section class="equipos" id="equipos" aria-labelledby="eT"><h2 id="eT">¿Qué estás buscando?</h2>' +
+      '<div class="big">' + big('sellados', fs, true, 'Sellados', 'iPhone nuevos, 1 año de garantía oficial', rs, 'modelo', 'modelos') +
+        big('usados', fu, false, 'Usados premium', 'Garantía certificada de por vida', ru, 'equipo', 'equipos') + '</div>' +
+      '<div class="small">' + chico('macbook', I.mac, 'MacBook', 'modelo', 'modelos') + chico('ipad', I.ipad, 'iPad', 'modelo', 'modelos') +
+        chico('watch', I.watch, 'Apple Watch', 'modelo', 'modelos') + chico('airpods', I.airpods, 'AirPods', 'modelo', 'modelos') + chico('consolas', I.consola, 'Consolas', 'modelo', 'modelos') + '</div></section>' +
+      '<div class="cierre"><div class="igual"><b>Igualamos cualquier oferta.</b><p>Si lo viste más barato, mostranos y te lo igualamos.</p><small>* Siempre que cumpla con las mismas condiciones de venta: mismo modelo, estado, batería, garantía y forma de pago.</small></div>' +
+      '<button class="igual osc" id="canje"><b>¿Tenés un iPhone para entregar?</b><p>Cotizá tu canje: contanos qué equipo tenés y pagás solo la diferencia.</p></button></div></div>';
+    app.innerHTML = h;
+    pagina('inicio');
+    revelar();
+    $('hCta').onclick = function () { $('equipos').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ev('inicio_ver_equipos'); };
+    if ($('hTag')) $('hTag').onclick = function () { ev('inicio_vidriera', { equipo: x ? corto(x) : '' }); ir('e-' + this.dataset.k); };
+    app.querySelectorAll('.info button').forEach(function (b) { b.onclick = function () { ir(b.dataset.i); }; });
+    app.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { ev('inicio_categoria', { categoria: b.dataset.c }); ir(b.dataset.c); }; });
+    $('canje').onclick = function () { ir('canje'); };
+    $('foot').hidden = false;
+  }
+
+  function revelar() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    app.querySelectorAll('.info, .equipos, .cierre').forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rev'); io.observe(el); } });
+  }
   function pintar(forzar) {
+    if (!CATS.some(function (c) { return c.id === cat; })) cat = 'sellados';
     var prox = delCat('proximos');
-    var vis = CATS.filter(function (c) { return delCat(c.id).length || (c.id === 'usados' && prox.length); });
-    if (!vis.some(function (c) { return c.id === cat; }) && vis.length) cat = vis[0].id;
+    // La categoría elegida siempre tiene pestaña, aunque hoy no tenga stock (se ofrece por encargue).
+    var vis = CATS.filter(function (c) { return delCat(c.id).length || (c.id === 'usados' && prox.length) || c.id === cat; });
     var lineas = cat === 'usados' ? Array.from(new Set(delCat('usados').map(function (x) { return x.linea; }).filter(Boolean))).sort(function (a, b) { return a - b; }) : [];
     if (linea === 'prox' ? !(cat === 'usados' && prox.length) : linea && lineas.indexOf(linea) < 0) linea = '';
-    var sig = [firma, cat, linea, porPrecio].join('|'), esPagina = !!app.querySelector('.nos');
-    if (!forzar && sig === pintado && !esPagina) return;
+    var sig = [firma, cat, linea, porPrecio].join('|');
+    if (!forzar && sig === pintado && vista === 'lista') return;
     pintado = sig;
     var act = document.activeElement, sel = act && app.contains(act) ? (act.classList.contains('tab') ? '.tab.on' : act.classList.contains('chip') ? '.chip.on' : act.id === 'ord' ? '#ord' : '') : '';
-    var y = esPagina ? yLista : window.scrollY;
+    var y = vista === 'pagina' ? yLista : vista === 'lista' ? window.scrollY : 0;
     var items = linea === 'prox' ? prox : delCat(cat).filter(function (x) { return !linea || x.linea === linea; });
     var h = '<nav class="tabs" aria-label="Categorías">' + vis.map(function (c) { return '<button class="tab' + (c.id === cat ? ' on" aria-current="true' : '') + '" data-c="' + c.id + '">' + c.nombre + '</button>'; }).join('') + '</nav>';
     if (cat === 'usados') h += '<button class="seguro" id="seguro"><span><small>COMPRÁ SEGURO</small><b>Garantía de por vida certificada</b><span>Único sitio en Argentina. Tocá para ver qué cubre.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
@@ -355,7 +622,7 @@ document.addEventListener('click', function (e) {
     if (lineas.length > 1 || (cat === 'usados' && prox.length)) h += '<div class="chips" role="group" aria-label="Filtrar por línea">' + chip('', 'Todos') + lineas.map(function (l) { return chip(l, 'Línea ' + l); }).join('') + (cat === 'usados' && prox.length ? chip('prox', 'Próximos ingresos') : '') + '</div>';
     if (cat === 'usados' && linea !== 'prox' && items.length > 2) h += '<div class="orden"><button id="ord" aria-pressed="' + porPrecio + '">Ordenar: ' + (porPrecio ? 'menor precio' : 'por modelo') + '</button></div>';
     h += '<div class="lista">';
-    if (!items.length) h += '<div class="vacio">No hay equipos en esta categoría por ahora.</div>';
+    if (!items.length) h += '<div class="vacio">Hoy no tenemos ' + esc(nombreCat(cat)) + ' en stock. Te lo conseguimos por encargue.<a class="btn wa" target="_blank" rel="noopener" data-o="encargue" data-c="' + cat + '" href="' + waLink('Hola Nico, ¿cómo estás? Busco ' + nombreCat(cat) + ', ¿me lo conseguís por encargue? Lo vi en la web.') + '">' + ICO_WA + 'Pedir por encargue</a></div>';
     else if (linea === 'prox') h += sec('Ingresan en los próximos días') + items.map(fila).join('');
     else if (cat === 'usados' && porPrecio) h += sec('De menor a mayor precio') + items.slice().sort(function (a, b) { return a.usd - b.usd; }).map(fila).join('');
     else if (cat === 'usados') h += grupo(items, function (x) { return x.linea || ''; }, function (k) { return k ? 'iPhone ' + k : 'Otros'; });
@@ -366,10 +633,10 @@ document.addEventListener('click', function (e) {
     h += '</div><div class="igual"><b>Igualamos cualquier oferta.</b><p>Si lo viste más barato, mostranos y te lo igualamos.</p><small>* Siempre que cumpla con las mismas condiciones de venta: mismo modelo, estado, batería, garantía y forma de pago.</small></div>' +
       '<button class="igual osc" id="canje"><b>¿Tenés un canje?</b><p>Cotizalo con nosotros: tocá acá y contanos qué equipo tenés.</p></button>';
     app.innerHTML = h;
-    pagina(false);
+    pagina('lista');
     $('canje').onclick = function () { ir('canje'); };
-    app.querySelectorAll('.tab').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; linea = ''; pintar(); }; });
-    app.querySelectorAll('.chip').forEach(function (b) { b.onclick = function () { linea = b.dataset.l; pintar(); }; });
+    app.querySelectorAll('.tab').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; linea = ''; marcar(); pintar(); aviso(cat); }; });
+    app.querySelectorAll('.chip').forEach(function (b) { b.onclick = function () { linea = b.dataset.l; marcar(); pintar(); }; });
     app.querySelectorAll('.it').forEach(function (b) { b.onclick = function () { ir('e-' + b.dataset.k); }; });
     var sg = $('seguro'); if (sg) sg.onclick = function () { ir('garantia'); };
     var od = $('ord'); if (od) od.onclick = function () { porPrecio = !porPrecio; pintar(); };
@@ -385,47 +652,105 @@ document.addEventListener('click', function (e) {
   }
 
   // ---------- Hojas ----------
-  function abrir(html) {
+  // o.cls: variante de la hoja · o.cierre: qué hace cerrar (por defecto, volver un paso en el historial).
+  function abrir(html, o) {
+    o = o || {};
     if (!ov.classList.contains('on')) foco = document.activeElement;
+    cierre = o.cierre || atras;
+    sh.className = 'sh' + (o.cls ? ' ' + o.cls : '');
     sh.innerHTML = '<button class="x cer" aria-label="Cerrar">×</button>' + html;
     ov.classList.add('on'); document.body.style.overflow = 'hidden'; sh.scrollTop = 0; sh.focus();
-    sh.querySelectorAll('.cer').forEach(function (b) { b.onclick = atras; });
+    sh.querySelectorAll('.cer').forEach(function (b) { b.onclick = function () { cierre(); }; });
   }
   function cerrarHoja() {
     if (!ov.classList.contains('on')) return;
-    ov.classList.remove('on'); document.body.style.overflow = ''; sh.innerHTML = '';
+    ov.classList.remove('on'); document.body.style.overflow = ''; sh.innerHTML = ''; sh.className = 'sh';
     if (foco && document.contains(foco)) foco.focus({ preventScroll: true });
     foco = null;
   }
-  ov.onclick = function (e) { if (e.target === ov) atras(); };
+  ov.onclick = function (e) { if (e.target === ov) cierre(); };
   document.addEventListener('keydown', function (e) {
     if (!ov.classList.contains('on')) return;
-    if (e.key === 'Escape') return atras();
+    if (e.key === 'Escape') return cierre();
     if (e.key !== 'Tab') return;
     var f = sh.querySelectorAll('a[href],button,select,input,textarea'), a = f[0], z = f[f.length - 1], d = document.activeElement;
     if (e.shiftKey && (d === a || d === sh)) { e.preventDefault(); z.focus(); }
     else if (!e.shiftKey && d === z) { e.preventDefault(); a.focus(); }
   });
+  var li = function (icn, t, s) { return '<li>' + ico(icn, 20) + '<span>' + (t ? '<b>' + t + '</b>' : '') + (s ? '<span>' + s + '</span>' : '') + '</span></li>'; };
+
+  // Aviso de garantía: aparece la primera vez que se entra a cada categoría en la visita, sin tocar el historial.
+  function aviso(c) {
+    var a = AVISOS[c];
+    if (!a) return;
+    try { if (sessionStorage.getItem('onyx:aviso:' + c)) return; sessionStorage.setItem('onyx:aviso:' + c, '1'); } catch (e) {}
+    abrir('<h3 class="sello" id="shT"><b>' + a.sello + '</b><span>' + a.de + '</span></h3>' +
+      (a.unico ? '<span class="unico">' + a.unico + '</span>' : '') +
+      '<ul class="pts">' + li(a.osc ? I.cert : I.caja, '', a.p) + (a.regalo ? li(I.regalo, '', a.regalo) : '') + '</ul>' +
+      '<button class="btn k cer">' + a.btn + '</button>' + (a.mas ? '<button class="lnk" id="avMas">' + a.mas + '</button>' : ''),
+      { cls: a.osc ? 'osc' : '', cierre: cerrarHoja });
+    if ($('avMas')) $('avMas').onclick = function () { cerrarHoja(); ir('garantia'); };
+    ev('ver_aviso', { categoria: c });
+  }
+
+  // Hojas de información del inicio.
+  function abrirInfo(k) {
+    var h = '';
+    if (k === 'nosotros') h = '<h3 id="shT">Quiénes somos</h3>' +
+      '<p>Somos ONYX, una tienda de productos Apple en Rosario. Vendemos iPhone sellados y usados premium, MacBook, iPad, Apple Watch, AirPods y consolas, y te atiende Nico en persona por WhatsApp.</p>' +
+      '<p>Publicamos el stock con precios al día: lo que ves en la web es lo que tenemos.</p>' +
+      '<ul class="pts">' + li(I.caja, 'Sellados', 'Nuevos, con 1 año de garantía Apple oficial.') + li(I.cert, 'Usados premium', 'Con garantía de por vida certificada.') + li(I.regalo, 'Accesorios de regalo', 'Tu iPhone sale con funda, cargador y templado.') + li(I.pin, 'Oficina en Puerto Norte', 'Av. Carballo 186, Rosario.') + '</ul>' +
+      '<button class="btn k" id="infEq">Ver equipos y precios</button>';
+    else if (k === 'elegirnos') h = '<h3 id="shT">Por qué elegirnos</h3>' +
+      '<ul class="pts">' + li(I.escudo, 'Garantía de por vida en usados', 'Certificada y a tu nombre. Somos el único sitio en Argentina que la ofrece.') +
+        li(I.caja, '1 año de garantía oficial en sellados', 'Equipos nuevos, en caja cerrada.') +
+        li(I.regalo, 'Accesorios de regalo', 'Cargador, funda y templado con tu iPhone.') +
+        li(I.igual, 'Igualamos cualquier oferta', 'Si lo viste más barato con las mismas condiciones de venta, te lo igualamos.') +
+        li(I.canje, 'Tomamos tu iPhone en canje', 'Lo cotizamos y pagás solo la diferencia.') +
+        li(I.reloj, 'Precios al día', 'La lista se actualiza sola desde nuestro stock.') + '</ul>' +
+      '<button class="btn k" id="infEq">Ver equipos y precios</button>';
+    else if (k === 'pagos') {
+      var pl = D ? planes() : [];
+      h = '<h3 id="shT">Medios de pago</h3>' +
+        '<ul class="pts">' + li(I.efectivo, 'Efectivo', 'En dólares o en pesos.') + li(I.transf, 'Transferencia', 'En pesos.') + li(I.cripto, 'Criptomonedas', 'Coordinalo con Nico por WhatsApp.') +
+          li(I.tarjeta, 'Tarjeta de crédito', 'Visa, Mastercard, American Express y Naranja' + (pl.length ? ', en ' + pl.slice(0, -1).join(', ') + (pl.length > 1 ? ' o ' : '') + pl[pl.length - 1] + ' cuotas.' : ', en cuotas.') + ' En cada equipo ves el valor de cada cuota.') +
+          li(I.canje, 'Tu iPhone en parte de pago', 'Lo cotizamos y pagás la diferencia con cualquiera de estos medios.') + '</ul>' +
+        (D && D.dolar ? '<div class="dolar">Los precios están en dólares. En pesos se calculan con el dólar del día: <b>$ ' + fmt(D.dolar) + '</b>.</div>' : '') +
+        '<button class="btn k" id="infCj">Cotizar mi canje</button>';
+    } else if (k === 'ubicacion') h = '<h3 id="shT">Dónde encontrarnos</h3>' +
+      '<p class="dire">Av. Carballo 186</p><p style="margin-top:6px">Puerto Norte, Rosario, Santa Fe.</p>' +
+      '<dl class="horas"><dt>Lunes a viernes</dt><dd>9 a 19 h</dd><dt>Sábados</dt><dd>9 a 14 h</dd></dl>' +
+      '<a class="btn k" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Av. Carballo 186, Rosario, Santa Fe') + '">' + ico(I.pin, 18) + 'Cómo llegar</a>' +
+      '<a class="btn wa" target="_blank" rel="noopener" data-o="visita" href="' + waLink('Hola Nico, ¿cómo estás? Quiero pasar por la oficina de Av. Carballo 186.') + '">' + ICO_WA + 'Avisar que voy por WhatsApp</a>';
+    abrir(h);
+    if ($('infEq')) $('infEq').onclick = function () { ir('sellados'); };
+    if ($('infCj')) $('infCj').onclick = function () { ir('canje'); };
+    ev('ver_info', { seccion: k });
+  }
+
   function abrirItem(x) {
-    var us = x.cat === 'usados', ing = x.estado === 'Ingresando', cols = us ? [] : colores(x), color = '', nota = NOTAS[x.cat] || [];
-    var h = '<span class="k">' + (us ? 'USADO PREMIUM' + (ing ? ' · PRÓXIMO INGRESO' : '') : 'NUEVO' + (x.encargue ? ' · POR ENCARGUE' : x.cat === 'sellados' ? ' · SELLADO' : '')) + '</span>' +
+    var us = x.cat === 'usados', ing = x.estado === 'Ingresando', cols = us ? [] : colores(x), color = '', plan = 0, nota = NOTAS[x.cat] || [];
+    var h = '<span class="k">' + (us ? 'Usado premium' + (ing ? ' · próximo ingreso' : '') : 'Nuevo' + (x.encargue ? ' · por encargue' : x.cat === 'sellados' ? ' · sellado' : '')) + '</span>' +
       '<h3 id="shT">' + esc(us ? x.modelo + ' ' + gb(x.gb) : corto(x).replace(/ sellado$/, '')) + '</h3>';
     if (us) h += '<div class="specs"><span><i class="dot" style="background:' + colorHex(x.color) + '"></i>' + esc(colorTxt(x.color)) + '</span><span>Batería <b>' + esc(x.bat) + '</b></span>' + (x.grado ? '<span>Grado <b>' + esc(x.grado) + '</b></span>' : '') + (x.cant > 1 ? '<span><b>' + x.cant + '</b> disponibles</span>' : '') + '</div>';
     if (x.foto) h += '<div class="fbox"><img class="foto" src="' + esc(x.foto.replace('sz=w1200', 'sz=w800')) + '" alt="' + esc(corto(x)) + '" onerror="this.parentNode.remove()"></div>';
     else if (us) h += '<p class="sinfoto">Pedinos fotos reales de este equipo por WhatsApp.</p>';
-    if (cols.length > 1) h += '<div class="card"><b class="t">ELEGÍ EL COLOR</b><div class="colsel">' + cols.map(function (c) { return '<button class="col" aria-pressed="false" data-v="' + esc(colorTxt(c)) + '"><i class="dot" style="background:' + colorHex(c) + '"></i>' + esc(colorTxt(c)) + '</button>'; }).join('') + '</div></div>';
+    if (cols.length > 1) h += '<div class="card"><b class="t">Elegí el color</b><div class="colsel">' + cols.map(function (c) { return '<button class="col" aria-pressed="false" data-v="' + esc(colorTxt(c)) + '"><i class="dot" style="background:' + colorHex(c) + '"></i>' + esc(colorTxt(c)) + '</button>'; }).join('') + '</div></div>';
     if (x.usd) h += '<div class="card" style="display:flex;justify-content:space-between;align-items:baseline"><span><b style="font-size:24px;font-weight:900">US$ ' + fmt(x.usd) + '</b><br><span style="color:#5f5f5f">en efectivo</span></span>' + (D.dolar ? '<span style="text-align:right"><b style="font-size:16px;font-weight:800">$ ' + fmt(pesos(x.usd)) + '</b><br><span style="color:#5f5f5f">efectivo o transferencia</span></span>' : '') + '</div>';
     if (us) h += '<button class="card" id="iGar"><span><b>Garantía de por vida certificada</b><span>Incluye cargador, cable, funda y templado de regalo 🎁</span></span><span style="font-weight:700;white-space:nowrap">Ver qué cubre ›</span></button>';
     else if (nota[1]) h += '<div class="card"><b style="font-size:13px">' + nota[1] + '</b>' + (nota[2] ? '<br><span style="color:#5f5f5f">' + nota[2] + '</span>' : '') + '</div>';
     if (x.usd && hayCuotas()) {
-      var base = pesos(x.usd);
-      h += '<div class="card"><b class="t">FINANCIACIÓN CON TARJETA DE CRÉDITO</b><div class="tjs" style="flex-wrap:wrap"><span class="tj"><i style="background:#1A1F71"></i>Visa</span><span class="tj"><i style="background:linear-gradient(90deg,#EB001B 50%,#F79E1B 50%)"></i>Mastercard</span><span class="tj"><i style="background:#2E77BC"></i>American Express</span><span class="tj"><i style="background:#FE5000"></i>Naranja</span></div>' +
-        planes().map(function (n) { var c = Math.ceil(base * (1 + Number(D.cuotas[n]) / 100) / n / 100) * 100; return '<div class="cuota"><span>' + n + ' cuotas de</span><b>$ ' + fmt(c) + '</b></div>'; }).join('') + '</div>';
+      var pl = planes();
+      h += '<div class="card"><button class="finB" id="finB" aria-expanded="false" aria-controls="finL"><span><b>Pagar con tarjeta de crédito</b><span>Hasta ' + pl[pl.length - 1] + ' cuotas. Tocá para ver el valor de cada una.</span></span>' + ico(I.chev, 18) + '</button>' +
+        '<div id="finL" hidden><div class="tjs" style="flex-wrap:wrap"><span class="tj"><i style="background:#1A1F71"></i>Visa</span><span class="tj"><i style="background:linear-gradient(90deg,#EB001B 50%,#F79E1B 50%)"></i>Mastercard</span><span class="tj"><i style="background:#2E77BC"></i>American Express</span><span class="tj"><i style="background:#FE5000"></i>Naranja</span></div>' +
+        '<div class="cuotas" role="group" aria-label="Elegí la cantidad de cuotas">' + pl.map(function (n) { return '<button class="cuota" aria-pressed="false" data-n="' + n + '"><span>' + n + ' cuotas de</span><b>$ ' + fmt(cuotaDe(x, n)) + '</b></button>'; }).join('') + '</div>' +
+        '<p class="finTot" id="finTot">Elegí un plan y se suma a tu pedido por WhatsApp.</p></div></div>';
     }
-    if (us || x.cat === 'sellados') h += '<button class="lnk" id="iCanje">¿Entregás tu iPhone en parte de pago? Cotizá el canje</button>';
-    h += '<div class="cta"><a class="btn wa" id="iWa" target="_blank" rel="noopener" data-o="equipo" data-c="' + x.cat + '" data-e="' + esc(corto(x)) + '" data-u="' + (x.usd || 0) + '">' + ICO_WA + (!x.usd ? 'Consultar precio por WhatsApp' : ing ? 'Reservar por WhatsApp' : 'Pedir por WhatsApp') + '</a></div>';
+    h += '<div class="cta"><a class="btn wa" id="iWa" target="_blank" rel="noopener" data-tipo="consulta" data-o="equipo" data-c="' + x.cat + '" data-e="' + esc(corto(x)) + '" data-u="' + (x.usd || 0) + '">' + ICO_WA + (!x.usd ? 'Consultar precio por WhatsApp' : ing ? 'Reservar por WhatsApp' : 'Consultar por este equipo') + '</a></div>';
+    if (us || x.cat === 'sellados') h += '<button class="card" id="iCanje"><span><b>Entregá tu iPhone en parte de pago</b><span>Cotizá tu canje: este equipo ya queda cargado.</span></span>' + ico(I.chev, 18) + '</button>';
+    if (x.usd && !ing) h += '<a class="card" id="iIg" target="_blank" rel="noopener" data-tipo="igualar" data-o="igualar" data-c="' + x.cat + '" data-e="' + esc(corto(x)) + '" data-u="' + x.usd + '" href="' + waLink('Hola Nico, ¿cómo estás? Vi una mejor oferta por el ' + titulo(x) + ', que en la web está a US$ ' + fmt(x.usd) + '. ¿Me la igualan en las mismas condiciones de venta? Te la comparto:') + '"><span><b>¿Tenés una mejor oferta? Te la igualamos</b><span>En las mismas condiciones de venta.</span></span>' + ico(I.chev, 18) + '</a>';
     abrir(h);
-    var enlace = function () { $('iWa').href = waLink(mensaje(x, color)); };
+    var enlace = function () { $('iWa').href = waLink(mensaje(x, color, plan)); };
     enlace();
     sh.querySelectorAll('.col').forEach(function (b) {
       b.onclick = function () {
@@ -434,34 +759,41 @@ document.addEventListener('click', function (e) {
         enlace();
       };
     });
+    if ($('finB')) $('finB').onclick = function () {
+      var on = this.getAttribute('aria-expanded') !== 'true';
+      this.setAttribute('aria-expanded', on); $('finL').hidden = !on;
+      if (on) ev('ver_cuotas', { categoria: x.cat, equipo: corto(x) });
+    };
+    sh.querySelectorAll('.cuota').forEach(function (b) {
+      b.onclick = function () {
+        var n = Number(b.dataset.n); plan = plan === n ? 0 : n;
+        sh.querySelectorAll('.cuota').forEach(function (o) { o.setAttribute('aria-pressed', Number(o.dataset.n) === plan); });
+        $('finTot').innerHTML = plan ? 'Total con tarjeta: <b>$ ' + fmt(cuotaDe(x, plan) * plan) + '</b> en ' + plan + ' cuotas. Va incluido en tu pedido.' : 'Elegí un plan y se suma a tu pedido por WhatsApp.';
+        enlace();
+      };
+    });
     if ($('iGar')) $('iGar').onclick = function () { ir('garantia'); };
     if ($('iCanje')) $('iCanje').onclick = function () { ir('canje-' + clave(x)); };
     ev('ver_equipo', { categoria: x.cat, equipo: corto(x), valor: x.usd || 0 });
   }
   function abrirGarantia() {
-    abrir('<span class="k">COMPRÁ SEGURO</span><h3 id="shT">Garantía de por vida certificada</h3>' +
+    abrir('<span class="k">Comprá seguro</span><h3 id="shT">Garantía de por vida certificada</h3>' +
       '<div class="card dark"><b>El único sitio en Argentina</b> con garantía de por vida certificada en iPhone usados. Te llevás el equipo con un certificado a tu nombre, con modelo, GB, color, batería e IMEI.</div>' +
-      '<div class="cols2"><div class="card"><b class="t" style="color:var(--ok)">✓ CUBRE</b>Fallas de funcionamiento<br>Fallas de software<br>Revisión en nuestro servicio técnico</div>' +
-      '<div class="card"><b class="t" style="color:#b3261e">✕ NO CUBRE</b>Golpes y caídas<br>Agua o líquidos<br>Reparaciones en otros servicios</div></div>' +
-      '<div class="card"><b class="t">INCLUYE CON TU USADO PREMIUM</b>Cargador · Cable · Funda · Templado 🎁<br><span style="color:#5f5f5f;font-size:11px">Vale para el comprador original mientras tenga el equipo. Cada reclamo pasa por revisión previa de nuestro servicio técnico.</span></div>' +
+      '<div class="cols2"><div class="card"><b class="t" style="color:var(--ok)">✓ Cubre</b>Fallas de funcionamiento<br>Fallas de software<br>Revisión en nuestro servicio técnico</div>' +
+      '<div class="card"><b class="t" style="color:#b3261e">✕ No cubre</b>Golpes y caídas<br>Agua o líquidos<br>Reparaciones en otros servicios</div></div>' +
+      '<div class="card"><b class="t">Incluye con tu usado premium</b>Cargador · Cable · Funda · Templado 🎁<br><span style="color:#5f5f5f;font-size:11px">Vale para el comprador original mientras tenga el equipo. Cada reclamo pasa por revisión previa de nuestro servicio técnico.</span></div>' +
       '<button class="btn k cer">Entendido, ver equipos</button>');
     ev('ver_garantia');
   }
 
   // ---------- Páginas ----------
-  var VOLVER = '<button class="btn out" id="volver" style="width:auto;padding:0 16px;min-height:44px;margin-top:14px">← Volver al stock</button>';
+  var VOLVER = '<button class="btn out" id="volver" style="width:auto;padding:0 16px;min-height:44px;margin-top:14px">← Volver</button>';
   function entrar(html) {
-    if (!app.querySelector('.nos')) yLista = window.scrollY;
+    if (vista === 'lista') yLista = window.scrollY;
     app.innerHTML = '<div class="nos">' + VOLVER + html + '</div>';
-    pagina(true);
+    pagina('pagina');
     $('volver').onclick = atras;
     window.scrollTo(0, 0);
-  }
-  function verNos() {
-    entrar('<h2>Quiénes somos</h2>' +
-      '<p>Somos ONYX, una tienda de productos Apple en Rosario. Vendemos iPhone nuevos y usados premium, MacBook, iPad, Apple Watch y AirPods, y te atendemos de forma personalizada por WhatsApp.</p>' +
-      '<ul><li>Equipos nuevos con 1 año de garantía Apple oficial.</li><li>Usados premium con garantía de por vida certificada.</li><li>Los iPhone incluyen funda, cargador y templado de regalo.</li><li>Pagás en efectivo en dólares o pesos, por transferencia en pesos, con criptomonedas o con tarjeta de crédito en cuotas.</li></ul>' +
-      '<p>Nuestra oficina está en Puerto Norte, Av. Carballo 186, Rosario. Atendemos de lunes a viernes de 9 a 19 y los sábados de 9 a 14.</p>');
   }
   function verCanje(k) {
     var x = k ? buscar(k) : null;
@@ -475,7 +807,7 @@ document.addEventListener('click', function (e) {
       '<div class="fld" id="fDet" hidden><label for="cDet">¿Qué detalles tiene?</label><textarea id="cDet" placeholder="Ej: rayón en la pantalla, marca en el borde…"></textarea></div>' +
       '<div class="fld"><label for="cQuiero">¿Qué equipo te interesa?</label><input id="cQuiero" list="cLista" autocomplete="off" placeholder="Ej: iPhone 16 Pro 256 GB" value="' + esc(x ? corto(x) : '') + '"><datalist id="cLista">' + lista.map(function (v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist></div>' +
       '<p class="aviso" id="cErr" role="alert" hidden>Elegí el modelo y la memoria de tu iPhone.</p>' +
-      '<a class="btn wa" id="cWa" target="_blank" rel="noopener" data-o="canje" style="margin-top:18px">' + ICO_WA + 'Cotizar por WhatsApp</a>' +
+      '<a class="btn wa" id="cWa" target="_blank" rel="noopener" data-tipo="canje" data-o="canje" style="margin-top:18px">' + ICO_WA + 'Cotizar por WhatsApp</a>' +
       '<p style="font-size:12px;color:#5f5f5f;margin-top:8px">Se abre WhatsApp con el pedido completo; vos solo lo mandás.</p>');
     var det = function () { return app.querySelector('input[name=det]:checked').value; };
     // El enlace existe solo cuando el pedido está completo: así el clic que se mide es un contacto real.
@@ -502,12 +834,16 @@ document.addEventListener('click', function (e) {
     $('cWa').onclick = function () { if (!this.getAttribute('href')) { $('cErr').hidden = false; $(!$('cModelo').value ? 'cModelo' : 'cGb').focus(); } };
     ev('ver_canje', { desde: x ? 'ficha' : 'lista' });
   }
-  $('waNico').href = waLink('Hola Nico, ¿cómo estás? No encontré lo que busco en la web, ¿me lo conseguís?');
 
-  // ---------- Enlaces: #usados, #usados-14, #usados-proximos, #e-<equipo>, #garantia, #canje, #nosotros ----------
+  // ---------- Enlaces ----------
+  // (vacío) inicio · #sellados, #usados, #usados-14, #usados-proximos: lista · #e-<equipo>: ficha · #garantia · #canje
+  // #nosotros, #elegirnos, #pagos, #ubicacion: hojas de información sobre la vista actual (o sobre el inicio si se entra directo).
   // Abrir una ficha o página suma un paso al historial: el botón Atrás del celular la cierra en vez de salir de la web.
   // Si el navegador no deja tocar el historial, la ficha se abre igual.
-  function ir(h) { try { history.pushState({ onyx: 1 }, '', '#' + h); } catch (e) {} ruta(h); }
+  var INFO = ['nosotros', 'elegirnos', 'pagos', 'ubicacion'];
+  // La categoría y el filtro quedan en la dirección (sin sumar pasos): Atrás desde una ficha vuelve a la misma lista.
+  function marcar() { try { history.replaceState(history.state, '', '#' + cat + (linea === 'prox' ? '-proximos' : linea ? '-' + linea : '')); visto = location.hash; } catch (e) {} }
+  function ir(h) { try { history.pushState({ onyx: 1 }, '', h ? '#' + h : location.pathname + location.search); } catch (e) {} ruta(h); }
   function atras() {
     try {
       if (history.state && history.state.onyx) { history.back(); return; }
@@ -516,22 +852,27 @@ document.addEventListener('click', function (e) {
     ruta('');
   }
   function ruta(f) {
-    if (!D) return;
-    visto = location.hash;
     var h = typeof f === 'string' ? f : decodeURIComponent(location.hash.slice(1)), m, x;
+    if (!D && h) return;
+    visto = location.hash;
     cerrarHoja();
-    if (h === 'nosotros') return verNos();
+    if (!h) { if (vista !== 'inicio' || !D || !app.querySelector('.inicio .tag')) pintarInicio(); return; }
+    if (INFO.indexOf(h) >= 0) { if (vista === 'pagina' || !vista) pintarInicio(); return abrirInfo(h); }
     if (h === 'canje' || h.indexOf('canje-') === 0) return verCanje(h.slice(6));
+    var esCat = false;
     if ((m = /^e-(.+)$/.exec(h)) && (x = buscar(m[1]))) { cat = x.cat; if (x.estado === 'Ingresando') linea = 'prox'; else if (linea === 'prox') linea = ''; }
-    else if ((m = /^([a-z]+)(?:-(\w+))?$/.exec(h)) && CATS.some(function (c) { return c.id === m[1]; })) { cat = m[1]; linea = m[2] === 'proximos' ? 'prox' : (m[2] || ''); }
+    else if ((m = /^([a-z]+)(?:-(\w+))?$/.exec(h)) && CATS.some(function (c) { return c.id === m[1]; })) { cat = m[1]; linea = m[2] === 'proximos' ? 'prox' : (m[2] || ''); esCat = true; }
     pintar();
     if (h === 'garantia') abrirGarantia();
     else if (x) abrirItem(x);
+    else if (esCat) aviso(cat);
   }
   var nav = function () { if (location.hash !== visto) ruta(); };
-  window.addEventListener('popstate', nav);
+  window.addEventListener('popstate', function () { visto = null; nav(); });
   window.addEventListener('hashchange', nav);
   $('nosLink').onclick = function (e) { e.preventDefault(); ir('nosotros'); };
+  $('pagLink').onclick = function (e) { e.preventDefault(); ir('pagos'); };
+  $('iniLink').onclick = $('marca').onclick = function (e) { e.preventDefault(); if (vista !== 'inicio' || location.hash) ir(''); window.scrollTo(0, 0); };
 
   // ---------- Datos (lectura de Gestión por la puerta de Apps Script; esta página no escribe nada) ----------
   function recibir(d) {
@@ -541,7 +882,9 @@ document.addEventListener('click', function (e) {
     firma = f; G = agrupar(d.items);
     var m = /^#e-(.+)$/.exec(location.hash);
     // Si el equipo de la ficha abierta ya no está publicado (se vendió o se reservó), la ficha se cierra.
-    if (primera || (m && !buscar(decodeURIComponent(m[1])))) ruta(); else if (!app.querySelector('.nos')) pintar();
+    if (primera || (m && !buscar(decodeURIComponent(m[1])))) ruta();
+    else if (vista === 'lista') pintar();
+    else if (vista === 'inicio' && !ov.classList.contains('on')) pintarInicio();
   }
   function pedir() {
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 30000);
@@ -557,17 +900,20 @@ document.addEventListener('click', function (e) {
     }).catch(function () {
       if (!reintento) return cargar(true);
       if (D) { if (Date.now() - ultima > CACHE_MIN * 60000) estado(false); return; }
-      pagina(true);
+      if (vista === 'inicio') { estado(false); return; }
+      pagina('pagina');
       app.innerHTML = '<div class="err">No pudimos cargar el stock en este momento.<br><br><button class="btn out" onclick="location.reload()">Reintentar</button>' +
         '<a class="btn wa" target="_blank" rel="noopener" data-o="error" href="' + waLink('Hola! Vengo de la web de ONYX.') + '">Escribinos por WhatsApp</a></div>';
     });
   }
+  // El inicio se muestra al instante, sin esperar el stock; la vidriera y los precios se completan cuando llegan.
+  if (!location.hash) pintarInicio();
   // Visita repetida: se muestra al instante la última lista (si tiene menos de CACHE_MIN minutos) y se actualiza por detrás.
   try {
     var c = JSON.parse(localStorage.getItem(CACHE));
     if (c && c.d && c.d.items && Date.now() - c.t < CACHE_MIN * 60000) { ultima = c.t; recibir(c.d); $('live').innerHTML = '<i></i>Actualizando…'; }
   } catch (e) {}
-  cargar().then(function () { if (D && qs.get('p') === 'nosotros' && !location.hash) verNos(); });
+  cargar().then(function () { if (D && qs.get('p') === 'nosotros' && !location.hash) ir('nosotros'); });
   setInterval(function () { if (!document.hidden) cargar(); }, 120000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - ultima > 120000) cargar(); });
 })();
