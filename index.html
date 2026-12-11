@@ -275,6 +275,64 @@ document.addEventListener('click', function (e) {
   .horas dt { color:var(--mut); } .horas dd { margin:0; font-weight:700; }
   .dolar { margin-top:14px; padding:12px 14px; border-radius:12px; background:#fff; border:1px solid var(--edge); font-size:13px; line-height:1.45; color:#333; }
 
+  /* ========== Dirección visual «Etiqueta de vidriera» ==========
+     Tinta sobre papel y piedra; el precio es el protagonista y se presenta como una etiqueta (borde de tinta, esquinas
+     de cartón, línea punteada). El naranja solo marca foco y lo único; el verde, solo WhatsApp.
+     Escala: display 44–92 · H1 34 · H2 28 · H3 22 · cuerpo 16 · chico 13 · nota 12. Radios: 20 tarjeta · 14 control · 10 chip. */
+  :root { --paper:#fff; --r-lg:20px; --r-md:14px; --r-sm:10px; --tag-b:1.5px solid var(--ink); --tag-r:6px 6px 14px 14px; --sh-tag:0 16px 30px -16px rgba(0,0,0,.35); }
+  h1 { margin:18px 0 0; font-size:34px; letter-spacing:-1.4px; }
+  .sub { font-size:13px; }
+  nav.tabs { margin-top:14px; }
+  .tab { min-height:44px; }
+  .seguro { margin-top:12px; padding:10px 14px; border-radius:var(--r-md); }
+  .seguro b { font-size:14px; margin-top:1px; }
+  .seguro span { font-size:12px; }
+  .nota { margin-top:10px; }
+  .chips { margin-top:10px; }
+  .chip { border-radius:999px; padding:10px 14px; }
+  .chip:hover { border-color:var(--ink); color:var(--ink); }
+  .chip.on:hover { color:#fff; }
+  .orden { margin-top:4px; }
+  .sec { padding:18px 0 4px; }
+  .it { padding:12px 0; gap:14px; }
+  .it:active { background:var(--soft); }
+  .ph { width:64px; height:64px; border-radius:var(--r-md); }
+  .tx b { font-size:16px; font-weight:700; letter-spacing:-.2px; }
+  .pr b { font-size:22px; font-variant-numeric:tabular-nums; }
+  .pr span { font-variant-numeric:tabular-nums; }
+  /* Botones: misma altura, mismo radio, estados claros. */
+  .btn { border-radius:var(--r-md); transition:transform .12s ease, background-color .15s ease, opacity .15s ease; }
+  .btn:active { transform:scale(.985); }
+  .btn.k:hover { background:#000; }
+  .btn.wa:hover { background:#1fc15c; }
+  .btn.out:hover { background:var(--soft); }
+  a.btn.wa:not([href]) { background:#ebe9e3; color:#4a4a4a; cursor:not-allowed; }
+  .card, button.card, a.card { border-radius:var(--r-md); transition:border-color .15s ease; }
+  button.card:hover, a.card:hover { border-color:#c9c6bd; }
+  /* Ficha: el precio es una etiqueta. */
+  .card.precio { position:relative; border:var(--tag-b); border-radius:var(--tag-r); padding:16px 16px 14px 34px; box-shadow:var(--sh-tag); }
+  .card.precio::before { content:""; position:absolute; left:12px; top:50%; width:9px; height:9px; margin-top:-4.5px; border-radius:50%; border:1.5px solid var(--ink); background:var(--soft); }
+  .card.precio .us { font-size:28px; font-weight:900; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+  .card.precio .us small { font-size:12px; font-weight:700; color:var(--lt); letter-spacing:0; margin-right:3px; }
+  .card.precio .ps { font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .card.precio .dv { align-self:stretch; border-left:1px dashed #bbb; margin:0 2px; }
+  .sh h3 { font-size:24px; }
+  .fbox { border-radius:var(--r-lg); }
+  /* Canje: etiquetas en oración, campos de 50 px, foco naranja y error visible. */
+  .nos h2 { font-size:34px; letter-spacing:-1.4px; margin:20px 0 6px; }
+  .fld { margin-top:16px; }
+  .fld label, .fld .lb { font-size:13px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink); }
+  .fld select, .fld input, .fld textarea { min-height:50px; border-color:#cfcdc6; border-radius:var(--r-md); transition:border-color .15s ease; }
+  .fld select:hover, .fld input:hover, .fld textarea:hover { border-color:var(--ink); }
+  .fld select:focus, .fld input:focus, .fld textarea:focus { outline:2px solid var(--nar); outline-offset:1px; border-color:var(--ink); }
+  .fld [aria-invalid="true"] { border-color:#b3261e; }
+  .opt label { border-radius:var(--r-md); min-height:50px; }
+  /* La barra de Nico no tapa la portada: aparece al pasar la vidriera. */
+  .fixed { transition:transform .25s ease, opacity .25s ease; }
+  .fixed.fuera { transform:translateY(110%); opacity:0; pointer-events:none; }
+  @media (max-width:899px) { #sub { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .btn, .fixed { transition:none; } .btn:active { transform:none; } }
+
   @media (min-width:900px) {
     .wrap { max-width:680px; padding:0 32px 150px; }
     .wrap.ancho { max-width:1080px; }
@@ -359,7 +417,7 @@ document.addEventListener('click', function (e) {
   }
 
   var CATS = [
-    { id: 'sellados', nombre: 'Sellados' }, { id: 'usados', nombre: 'Usados' }, { id: 'macbook', nombre: 'MacBook' },
+    { id: 'sellados', nombre: 'Sellados' }, { id: 'usados', nombre: 'Usados premium' }, { id: 'macbook', nombre: 'MacBook' },
     { id: 'watch', nombre: 'Apple Watch' }, { id: 'airpods', nombre: 'AirPods' }, { id: 'ipad', nombre: 'iPad' }, { id: 'consolas', nombre: 'Consolas' }];
   // Qué iPhone tomamos en canje y con qué memorias (definido por Nico).
   var CANJE = [
@@ -520,6 +578,7 @@ document.addEventListener('click', function (e) {
     vista = modo;
     $('h1').hidden = $('sub').hidden = modo !== 'lista';
     $('fix').hidden = modo === 'pagina';
+    barra();
     $('wrap').classList.toggle('ancho', modo === 'inicio');
     var ini = modo === 'inicio';
     $('nicoT').textContent = ini ? '¿Querés que te asesoremos?' : '¿No encontraste lo que buscás?';
@@ -529,6 +588,8 @@ document.addEventListener('click', function (e) {
   }
 
   // ---------- Inicio ----------
+  function barra() { var v = vista === 'inicio' && document.querySelector('.vit'); $('fix').classList.toggle('fuera', !!v && window.scrollY < v.offsetTop + v.offsetHeight - innerHeight + 80); }
+  window.addEventListener('scroll', function () { if (vista === 'inicio') barra(); }, { passive: true });
   // El equipo de la vidriera es el sellado más nuevo con foto y precio publicado: cambia solo cuando cambia el stock.
   function destacado() {
     return G.filter(function (x) { return x.cat === 'sellados' && x.usd && x.foto && !x.encargue; })
@@ -736,7 +797,7 @@ document.addEventListener('click', function (e) {
     if (x.foto) h += '<div class="fbox"><img class="foto" src="' + esc(x.foto.replace('sz=w1200', 'sz=w800')) + '" alt="' + esc(corto(x)) + '" onerror="this.parentNode.remove()"></div>';
     else if (us) h += '<p class="sinfoto">Pedinos fotos reales de este equipo por WhatsApp.</p>';
     if (cols.length > 1) h += '<div class="card"><b class="t">Elegí el color</b><div class="colsel">' + cols.map(function (c) { return '<button class="col" aria-pressed="false" data-v="' + esc(colorTxt(c)) + '"><i class="dot" style="background:' + colorHex(c) + '"></i>' + esc(colorTxt(c)) + '</button>'; }).join('') + '</div></div>';
-    if (x.usd) h += '<div class="card" style="display:flex;justify-content:space-between;align-items:baseline"><span><b style="font-size:24px;font-weight:900">US$ ' + fmt(x.usd) + '</b><br><span style="color:#5f5f5f">en efectivo</span></span>' + (D.dolar ? '<span style="text-align:right"><b style="font-size:16px;font-weight:800">$ ' + fmt(pesos(x.usd)) + '</b><br><span style="color:#5f5f5f">efectivo o transferencia</span></span>' : '') + '</div>';
+    if (x.usd) h += '<div class="card precio" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span><b class="us"><small>US$</small>' + fmt(x.usd) + '</b><br><span style="color:#5f5f5f">en efectivo</span></span>' + (D.dolar ? '<i class="dv" aria-hidden="true"></i><span style="text-align:right"><b class="ps">$ ' + fmt(pesos(x.usd)) + '</b><br><span style="color:#5f5f5f">efectivo o transferencia</span></span>' : '') + '</div>';
     if (us) h += '<button class="card" id="iGar"><span><b>Garantía de por vida certificada</b><span>Incluye cargador, cable, funda y templado de regalo 🎁</span></span><span style="font-weight:700;white-space:nowrap">Ver qué cubre ›</span></button>';
     else if (nota[1]) h += '<div class="card"><b style="font-size:13px">' + nota[1] + '</b>' + (nota[2] ? '<br><span style="color:#5f5f5f">' + nota[2] + '</span>' : '') + '</div>';
     if (x.usd && hayCuotas()) {
@@ -815,7 +876,7 @@ document.addEventListener('click', function (e) {
       var m = $('cModelo').value, g = $('cGb').value, bat = $('cBat').value.replace(/\D/g, ''), q = $('cQuiero').value.trim(), d = $('cDet').value.trim(), a = $('cWa');
       $('dNo').classList.toggle('on', det() === 'no'); $('dSi').classList.toggle('on', det() === 'si'); $('fDet').hidden = det() !== 'si';
       if (!m || !g) { a.removeAttribute('href'); a.tabIndex = 0; return; }
-      $('cErr').hidden = true; a.removeAttribute('tabindex');
+      $('cErr').hidden = true; a.removeAttribute('tabindex'); $('cModelo').removeAttribute('aria-invalid'); $('cGb').removeAttribute('aria-invalid');
       a.dataset.e = 'iPhone ' + m + ' ' + g;
       a.href = waLink('Hola Nico, quisiera cotizar este canje.\n\n📱 Mi equipo: iPhone ' + m + ' ' + g + (bat && bat <= 100 ? ' · batería ' + Number(bat) + '%' : '') +
         '\n🔎 Detalles: ' + (det() === 'si' ? (d || 'sí, tiene detalles') : 'no, está impecable') +
@@ -831,7 +892,7 @@ document.addEventListener('click', function (e) {
     app.querySelector('.nos').addEventListener('change', armar);
     $('cWa').onkeydown = function (e) { if (e.key === 'Enter' && !this.getAttribute('href')) this.click(); };
     armar();
-    $('cWa').onclick = function () { if (!this.getAttribute('href')) { $('cErr').hidden = false; $(!$('cModelo').value ? 'cModelo' : 'cGb').focus(); } };
+    $('cWa').onclick = function () { if (!this.getAttribute('href')) { $('cErr').hidden = false; var f = $(!$('cModelo').value ? 'cModelo' : 'cGb'); f.setAttribute('aria-invalid', 'true'); f.focus(); } };
     ev('ver_canje', { desde: x ? 'ficha' : 'lista' });
   }
 
