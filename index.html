@@ -365,7 +365,7 @@ document.addEventListener('click', function (e) {
 </style>
 </head>
 <body>
-<div style="background:#111;color:#fff;font:600 12px/1.4 Inter,sans-serif;padding:8px 16px;text-align:center">VISTA PREVIA · rama minorista/frame · 77dbc43 · datos reales · sin medición</div>
+<div style="background:#111;color:#fff;font:600 12px/1.4 Inter,sans-serif;padding:8px 16px;text-align:center">VISTA PREVIA · rama minorista/frame · 5e537eb · datos reales · sin medición</div>
 <div class="wrap" id="wrap">
   <header>
     <a href="./" class="marca" id="marca"><img src="logo.jpg" width="48" height="48" alt="ONYX iPhone Rosario"><div><b>ONYX</b><span>iPhone</span><span>Rosario</span></div></a>
@@ -480,7 +480,7 @@ document.addEventListener('click', function (e) {
     chev: '<path d="M9 6l6 6-6 6"/>' };
 
   var D = null, G = [], firma = '', pintado = '', cat = 'sellados', linea = '', porPrecio = false, visto = null, foco = null, ultima = 0, yLista = 0;
-  var vista = '', animado = false, cierre = null;
+  var vista = '', animado = false, cierre = null, avisada = '';
   var $ = function (id) { return document.getElementById(id); };
   // ---------- Referencia por consulta ----------
   // Cada toque en consultar, canje o igualar suma «Ref. ONYX-XXXXX» al mensaje y avisa con el evento onyx:consulta.
@@ -632,24 +632,24 @@ document.addEventListener('click', function (e) {
       '<nav class="info" aria-label="Conocé ONYX">' + info.map(function (i) { return '<button data-i="' + i[0] + '">' + ico(i[1], 24) + '<b>' + i[2] + '</b><span>' + i[3] + '</span></button>'; }).join('') + '</nav>';
     // Accesos: los dos grandes son el corazón del negocio; el resto, más chicos.
     var rs = resumen('sellados'), ru = resumen('usados');
-    var fs = rs.items.filter(function (i) { return i.foto && (!x || i.foto !== x.foto); })[0] || x;
-    var fu = ru.items.slice().sort(function (a, b) { return b.orden - a.orden; }).filter(function (i) { return i.foto; })[0];
-    var big = function (c, img, render, nom, lin, r, uno, varios) {
-      return '<button class="tl" data-c="' + c + '"><span class="im">' + (img ? '<img src="' + esc(img.foto.replace('sz=w1200', 'sz=w800')) + '" alt="" loading="lazy"' + (render ? ' class="render"' : '') + ' onerror="this.remove()">' : '') + '</span>' +
+    // Fotos fijas de las dos categorías grandes (sellados.jpg y usados.jpg, junto al index): se cambian reemplazando el archivo.
+    var big = function (c, src, nom, lin, r, uno, varios) {
+      return '<button class="tl" data-c="' + c + '"><span class="im"><img src="' + src + '" alt="" loading="lazy" width="720" height="720" onerror="this.remove()"></span>' +
         '<span class="tt"><b>' + nom + '</b><span>' + lin + '</span><strong>' + estadoCat(r, uno, varios) + '</strong></span></button>';
     };
     var chico = function (c, icn, nom, uno, varios) {
       return '<button class="ts" data-c="' + c + '"><i>' + ico(icn, 24) + '</i><span><b>' + nom + '</b><span>' + estadoCat(resumen(c), uno, varios) + '</span></span></button>';
     };
     h += '<section class="equipos" id="equipos" aria-labelledby="eT"><h2 id="eT">¿Qué estás buscando?</h2>' +
-      '<div class="big">' + big('sellados', fs, true, 'Sellados', 'iPhone nuevos, 1 año de garantía oficial', rs, 'modelo', 'modelos') +
-        big('usados', fu, false, 'Usados premium', 'Garantía certificada de por vida', ru, 'equipo', 'equipos') + '</div>' +
+      '<div class="big">' + big('sellados', 'sellados.jpg', 'Sellados', 'iPhone nuevos, 1 año de garantía oficial', rs, 'modelo', 'modelos') +
+        big('usados', 'usados.jpg', 'Usados premium', 'Garantía certificada de por vida', ru, 'equipo', 'equipos') + '</div>' +
       '<div class="small">' + chico('macbook', I.mac, 'MacBook', 'modelo', 'modelos') + chico('ipad', I.ipad, 'iPad', 'modelo', 'modelos') +
         chico('watch', I.watch, 'Apple Watch', 'modelo', 'modelos') + chico('airpods', I.airpods, 'AirPods', 'modelo', 'modelos') + chico('consolas', I.consola, 'Consolas', 'modelo', 'modelos') + '</div></section>' +
       '<div class="cierre"><div class="igual"><b>Igualamos cualquier oferta.</b><p>Si lo viste más barato, mostranos y te lo igualamos.</p><small>* Siempre que cumpla con las mismas condiciones de venta: mismo modelo, estado, batería, garantía y forma de pago.</small></div>' +
       '<button class="igual osc" id="canje"><b>¿Tenés un iPhone para entregar?</b><p>Cotizá tu canje: contanos qué equipo tenés y pagás solo la diferencia.</p></button></div></div>';
     app.innerHTML = h;
     pagina('inicio');
+    avisada = '';
     revelar();
     $('hCta').onclick = function () { $('equipos').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ev('inicio_ver_equipos'); };
     if ($('hTag')) $('hTag').onclick = function () { ev('inicio_vidriera', { equipo: x ? corto(x) : '' }); ir('e-' + this.dataset.k); };
@@ -668,7 +668,7 @@ document.addEventListener('click', function (e) {
     if (!CATS.some(function (c) { return c.id === cat; })) cat = 'sellados';
     var prox = delCat('proximos');
     // La categoría elegida siempre tiene pestaña, aunque hoy no tenga stock (se ofrece por encargue).
-    var vis = CATS.filter(function (c) { return delCat(c.id).length || (c.id === 'usados' && prox.length) || c.id === cat; });
+    var vis = CATS;
     var lineas = cat === 'usados' ? Array.from(new Set(delCat('usados').map(function (x) { return x.linea; }).filter(Boolean))).sort(function (a, b) { return a - b; }) : [];
     if (linea === 'prox' ? !(cat === 'usados' && prox.length) : linea && lineas.indexOf(linea) < 0) linea = '';
     var sig = [firma, cat, linea, porPrecio].join('|');
@@ -745,7 +745,8 @@ document.addEventListener('click', function (e) {
   function aviso(c) {
     var a = AVISOS[c];
     if (!a) return;
-    try { if (sessionStorage.getItem('onyx:aviso:' + c)) return; sessionStorage.setItem('onyx:aviso:' + c, '1'); } catch (e) {}
+    avisada = c;
+    if (c !== 'sellados' && c !== 'usados') try { if (sessionStorage.getItem('onyx:aviso:' + c)) return; sessionStorage.setItem('onyx:aviso:' + c, '1'); } catch (e) {}
     abrir('<h3 class="sello" id="shT"><b>' + a.sello + '</b><span>' + a.de + '</span></h3>' +
       (a.unico ? '<span class="unico">' + a.unico + '</span>' : '') +
       '<ul class="pts">' + li(a.osc ? I.cert : I.caja, '', a.p) + (a.regalo ? li(I.regalo, '', a.regalo) : '') + '</ul>' +
@@ -808,9 +809,9 @@ document.addEventListener('click', function (e) {
         '<div class="cuotas" role="group" aria-label="Elegí la cantidad de cuotas">' + pl.map(function (n) { return '<button class="cuota" aria-pressed="false" data-n="' + n + '"><span>' + n + ' cuotas de</span><b>$ ' + fmt(cuotaDe(x, n)) + '</b></button>'; }).join('') + '</div>' +
         '<p class="finTot" id="finTot">Elegí un plan y se suma a tu pedido por WhatsApp.</p></div></div>';
     }
-    h += '<div class="cta"><a class="btn wa" id="iWa" target="_blank" rel="noopener" data-tipo="consulta" data-o="equipo" data-c="' + x.cat + '" data-e="' + esc(corto(x)) + '" data-u="' + (x.usd || 0) + '">' + ICO_WA + (!x.usd ? 'Consultar precio por WhatsApp' : ing ? 'Reservar por WhatsApp' : 'Consultar por este equipo') + '</a></div>';
     if (us || x.cat === 'sellados') h += '<button class="card" id="iCanje"><span><b>Entregá tu iPhone en parte de pago</b><span>Cotizá tu canje: este equipo ya queda cargado.</span></span>' + ico(I.chev, 18) + '</button>';
     if (x.usd && !ing) h += '<a class="card" id="iIg" target="_blank" rel="noopener" data-tipo="igualar" data-o="igualar" data-c="' + x.cat + '" data-e="' + esc(corto(x)) + '" data-u="' + x.usd + '" href="' + waLink('Hola Nico, ¿cómo estás? Vi una mejor oferta por el ' + titulo(x) + ', que en la web está a US$ ' + fmt(x.usd) + '. ¿Me la igualan en las mismas condiciones de venta? Te la comparto:') + '"><span><b>¿Tenés una mejor oferta? Te la igualamos</b><span>En las mismas condiciones de venta.</span></span>' + ico(I.chev, 18) + '</a>';
+    h += '<div class="cta"><a class="btn wa" id="iWa" target="_blank" rel="noopener" data-tipo="consulta" data-o="equipo" data-c="' + x.cat + '" data-e="' + esc(corto(x)) + '" data-u="' + (x.usd || 0) + '">' + ICO_WA + (!x.usd ? 'Consultar precio por WhatsApp' : ing ? 'Reservar por WhatsApp' : 'Consultar por este equipo') + '</a></div>';
     abrir(h);
     var enlace = function () { $('iWa').href = waLink(mensaje(x, color, plan)); };
     enlace();
@@ -927,7 +928,7 @@ document.addEventListener('click', function (e) {
     pintar();
     if (h === 'garantia') abrirGarantia();
     else if (x) abrirItem(x);
-    else if (esCat) aviso(cat);
+    else if (esCat && avisada !== cat) aviso(cat);
   }
   var nav = function () { if (location.hash !== visto) ruta(); };
   window.addEventListener('popstate', function () { visto = null; nav(); });
